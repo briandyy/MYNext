@@ -256,4 +256,27 @@ describe('reconcile + importers', () => {
     const c = parseCsv(csv, 'doc_csv');
     expect(c.candidates[0]).toMatchObject({ title: 'Gym, upper', localDate: '2026-12-09', startLocal: '19:00', endLocal: '20:00' });
   });
+  it('LMS deadlines exported as zero-length events become tasks; re-import is a no-op', () => {
+    // Synthetic Moodle-style export: folded SUMMARY, DTEND = DTSTART for deadlines, CATEGORIES = course code
+    const ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Moodle Pty Ltd//NONSGML Moodle Version 2024100714.01//EN',
+      'BEGIN:VEVENT', 'UID:1@lms.example', 'SUMMARY:Lab 6:  Loops (Due: Thursday\\, 17 December 2026\\, 5:00 PM', '\t) is due', '\t',
+      'DTSTART:20261217T090000Z', 'DTEND:20261217T090000Z', 'CATEGORIES:CS101-1', 'END:VEVENT',
+      'BEGIN:VEVENT', 'UID:2@lms.example', 'SUMMARY:Lecture', 'DTSTART:20261208T010000Z', 'DTEND:20261208T030000Z', 'CATEGORIES:CS101-1', 'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n');
+    const r = parseIcs(ics, 'doc_lms', TZ);
+    expect(r.candidates[0]).toMatchObject({ kind: 'task', title: 'Lab 6:  Loops (Due: Thursday, 17 December 2026, 5:00 PM) is due', dueDate: '2026-12-17', dueLocal: '17:00', localDate: null });
+    expect(r.candidates[0]!.ambiguityCodes).toContain('DEADLINE_FROM_CALENDAR');
+    expect(r.candidates[0]!.sourceRefs[0]!.evidence).toMatch(/^CS101-1 · Lab 6/);
+    expect(r.candidates[1]).toMatchObject({ kind: 'event', localDate: '2026-12-08', startLocal: '09:00', endLocal: '11:00' });
+
+    let w = ws();
+    const items = reconcile({ workspace: w, candidates: r.candidates, intent: 'add', newId: sequentialIds('m'), today: '2026-12-07' });
+    expect(items.map((i) => i.status)).toEqual(['new', 'new']);
+    expect(items[0]!.action).toMatchObject({ type: 'CREATE_TASK', task: { dueAt: '2026-12-17T09:00:00.000Z' } });
+    w = applyActions(w, actionsFromReview(items, new Set(items.map((i) => i.candidate.candidateId)), new Set()), opts()).workspace;
+    const again = reconcile({ workspace: w, candidates: r.candidates, intent: 'add', newId: sequentialIds('z'), today: '2026-12-07' });
+    expect(again.map((i) => i.status)).toEqual(['duplicate', 'duplicate']);
+  });
 });

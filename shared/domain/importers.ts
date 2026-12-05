@@ -49,7 +49,10 @@ export function parseIcs(text: string, documentId: string, planningTz: string): 
     const ev = new ICAL.Event(ve);
     const c: ExtractedCandidate = { ...blank(documentId, i + 1), kind: 'event', title: clip(ev.summary) };
     c.locationLabel = clip(ev.location);
-    c.sourceRefs = [{ documentId, pageNumber: 1, evidence: clip(`UID ${ev.uid ?? '—'}`, 160) ?? undefined }];
+    // evidence the user can recognise: course/category code + title (UIDs mean nothing to people)
+    const cats = (ve.getAllProperties('categories').flatMap((p) => p.getValues()) as unknown[]).map(String).filter(Boolean);
+    const label = [cats.join(', '), ev.summary].filter(Boolean).join(' · ') || `UID ${ev.uid ?? '—'}`;
+    c.sourceRefs = [{ documentId, pageNumber: 1, evidence: clip(label, 160) ?? undefined }];
     const start = ev.startDate;
     const end = ev.endDate;
     if (!start) {
@@ -65,6 +68,18 @@ export function parseIcs(text: string, documentId: string, planningTz: string): 
       const sIso = start.toJSDate().toISOString();
       c.localDate = localDateOf(sIso, planningTz);
       c.startLocal = localTimeOf(sIso, planningTz);
+      // LMS exports (Moodle "… is due", "… opens/closes") write deadlines as DTEND = DTSTART. A zero-length
+      // moment is a deadline, not a block of time: import it as a task due at that time instead of rejecting it.
+      if (end && end.compare(start) <= 0 && !ve.getFirstPropertyValue('rrule')) {
+        c.kind = 'task';
+        c.dueDate = c.localDate;
+        c.dueLocal = c.startLocal;
+        c.localDate = null;
+        c.startLocal = null;
+        c.ambiguityCodes.push('DEADLINE_FROM_CALENDAR');
+        candidates.push(c);
+        return;
+      }
       if (end) {
         const eIso = end.toJSDate().toISOString();
         c.endLocal = localTimeOf(eIso, planningTz);

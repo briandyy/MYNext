@@ -82,7 +82,7 @@ The Worker (Hono on Cloudflare Workers) serves `/api/v1/*` exactly as in `API_CO
 - [ ] **Error handling:** timeouts and 429s map to `PROVIDER_TIMEOUT` and `RATE_LIMITED` with `retryable: true`.
 
 ## Current deployment (static frontend only)
-`wrangler.jsonc` deploys the Worker `mynext` with assets only from `./dist/` and `not_found_handling: single-page-application`. There is no `main` script. The live URL is https://mynext.afiffebriandy-e59.workers.dev.
+`wrangler.jsonc` deploys the Worker `mynext` with the custom domain `mynext.lagisantai.my.id` plus `workers_dev`. It serves assets only from `./dist/` and `not_found_handling: single-page-application`. There is no `main` script. The live URL is https://mynext.afiffebriandy-e59.workers.dev.
 
 To redeploy, run `npm run deploy` (build, then `npx wrangler deploy`). Run `E2E_BASE_URL=https://mynext.afiffebriandy-e59.workers.dev npx playwright test` to run the suite against the live site.
 

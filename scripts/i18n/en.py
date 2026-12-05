@@ -243,7 +243,7 @@ EN = {
  'import.reason.NO_MATCH': 'Nothing in your plan matches', 'import.reason.CONFLICT': 'Overlaps your plan', 'import.reason.DUPLICATE_IN_DOCUMENT': 'Repeated in the document',
  'import.reason.MISSING_TITLE': 'Missing title', 'import.reason.UNSUPPORTED_NOTICE': 'Notice not understood', 'import.reason.UNSUPPORTED_RECURRENCE': 'Repeat pattern not supported',
  'import.reason.ALL_DAY_REVIEW': 'All-day — check it', 'import.reason.UNKNOWN_KIND': 'Not sure what this is', 'import.reason.DATE_FORMAT_ASSUMED_DMY': 'Read as day/month/year',
- 'import.reason.END_BEFORE_START': 'Ends before it starts', 'import.reason.EMPTY_RANGE': 'Term range has no matching days', 'import.reason.HAS_EXCLUSIONS': 'Some dates skipped',
+ 'import.reason.DEADLINE_FROM_CALENDAR': 'Deadline — added as a task', 'import.reason.END_BEFORE_START': 'Ends before it starts', 'import.reason.EMPTY_RANGE': 'Term range has no matching days', 'import.reason.HAS_EXCLUSIONS': 'Some dates skipped',
  'import.warn.INVALID_DOCUMENT': "This file couldn't be read.", 'import.warn.CSV_NO_TITLE_COLUMN': 'No title column found in the CSV.',
  'import.warn.TRUNCATED': 'Only the first {{max}} rows were read.', 'import.warn.UNSUPPORTED_RECURRENCE': 'Some repeat rules were not supported.',
  'import.consentTitle': 'Read these pages?',

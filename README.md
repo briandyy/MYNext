@@ -7,7 +7,7 @@ MYNext is a personal planner and mobility companion. It has three places and one
 - **Explore:** compare Walk, Transit, Car and Bike, and see departure boards with honest time labels.
 - **Tapir:** an assistant you can ask from anywhere. You can attach a timetable as an image, PDF, ICS or CSV, then review the proposed changes, apply them, and undo.
 
-**Live demo (frontend only, demo data):** https://mynext.afiffebriandy-e59.workers.dev
+**Live demo (frontend only, demo data):** https://mynext.lagisantai.my.id (also https://mynext.afiffebriandy-e59.workers.dev)
 
 > **Status: Session A, frontend on demo data.** Everything runs locally on synthetic fixtures. The assistant replies come from local sample rules, and image or PDF "extraction" returns a demo result without reading your file. Both are labelled in the UI. No AI model, transit feed, map provider or weather service is called. See [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md).
 

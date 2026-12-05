@@ -19,7 +19,9 @@ import { LEG_ICON, RouteDetail, routeSourceKind } from './RouteDetail';
 import classes from './Explore.module.css';
 
 const MapboxMap = lazy(() => import('./MapboxMap'));
-const MAPBOX_TOKEN = (import.meta.env.VITE_MAPBOX_PUBLIC_TOKEN as string | undefined) ?? '';
+// Only read in http mode: Vite inlines env values, and the fixture build must not ship a token it never uses
+// (the constant condition lets the minifier drop the string entirely).
+const MAPBOX_TOKEN = import.meta.env.VITE_API_MODE === 'http' ? ((import.meta.env.VITE_MAPBOX_PUBLIC_TOKEN as string | undefined) ?? '') : '';
 
 type ModeFilter = 'best' | Mode;
 type TimeMode = 'now' | 'departAt' | 'arriveBy';

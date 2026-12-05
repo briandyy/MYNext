@@ -191,7 +191,7 @@ ZH = {
  'import.reason.AMBIGUOUS_MATCH': '匹配到多个日程', 'import.reason.NO_MATCH': '计划中没有匹配项', 'import.reason.CONFLICT': '与计划冲突',
  'import.reason.DUPLICATE_IN_DOCUMENT': '文件中重复出现', 'import.reason.MISSING_TITLE': '缺少标题', 'import.reason.UNSUPPORTED_NOTICE': '无法理解该通知',
  'import.reason.UNSUPPORTED_RECURRENCE': '不支持的重复规则', 'import.reason.ALL_DAY_REVIEW': '全天——请确认', 'import.reason.UNKNOWN_KIND': '无法判断类型',
- 'import.reason.DATE_FORMAT_ASSUMED_DMY': '按 日/月/年 读取', 'import.reason.END_BEFORE_START': '结束早于开始', 'import.reason.EMPTY_RANGE': '学期范围内没有对应日期',
+ 'import.reason.DATE_FORMAT_ASSUMED_DMY': '按 日/月/年 读取', 'import.reason.DEADLINE_FROM_CALENDAR': '截止时间——已添加为任务', 'import.reason.END_BEFORE_START': '结束早于开始', 'import.reason.EMPTY_RANGE': '学期范围内没有对应日期',
  'import.reason.HAS_EXCLUSIONS': '部分日期已跳过', 'import.warn.INVALID_DOCUMENT': '无法读取此文件。', 'import.warn.CSV_NO_TITLE_COLUMN': 'CSV 中没有标题列。',
  'import.warn.TRUNCATED': '只读取了前 {{max}} 行。', 'import.warn.UNSUPPORTED_RECURRENCE': '部分重复规则不受支持。',
  'import.consentTitle': '读取这些页面？', 'import.consentFixture': '演示提取：{{count}} 页由本地示例逻辑处理，不会离开此设备。',

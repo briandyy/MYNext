@@ -191,7 +191,7 @@ MS = {
  'import.reason.AMBIGUOUS_MATCH': 'Sepadan dengan lebih daripada satu acara', 'import.reason.NO_MATCH': 'Tiada yang sepadan dalam rancangan', 'import.reason.CONFLICT': 'Bertindih dengan rancangan',
  'import.reason.DUPLICATE_IN_DOCUMENT': 'Berulang dalam dokumen', 'import.reason.MISSING_TITLE': 'Tiada tajuk', 'import.reason.UNSUPPORTED_NOTICE': 'Notis tidak difahami',
  'import.reason.UNSUPPORTED_RECURRENCE': 'Corak ulangan tidak disokong', 'import.reason.ALL_DAY_REVIEW': 'Sepanjang hari — semak', 'import.reason.UNKNOWN_KIND': 'Tidak pasti apa ini',
- 'import.reason.DATE_FORMAT_ASSUMED_DMY': 'Dibaca sebagai hari/bulan/tahun', 'import.reason.END_BEFORE_START': 'Tamat sebelum mula', 'import.reason.EMPTY_RANGE': 'Julat semester tiada hari sepadan',
+ 'import.reason.DATE_FORMAT_ASSUMED_DMY': 'Dibaca sebagai hari/bulan/tahun', 'import.reason.DEADLINE_FROM_CALENDAR': 'Tarikh akhir — ditambah sebagai tugasan', 'import.reason.END_BEFORE_START': 'Tamat sebelum mula', 'import.reason.EMPTY_RANGE': 'Julat semester tiada hari sepadan',
  'import.reason.HAS_EXCLUSIONS': 'Sesetengah tarikh dilangkau', 'import.warn.INVALID_DOCUMENT': 'Fail ini tidak dapat dibaca.', 'import.warn.CSV_NO_TITLE_COLUMN': 'Tiada lajur tajuk dalam CSV.',
  'import.warn.TRUNCATED': 'Hanya {{max}} baris pertama dibaca.', 'import.warn.UNSUPPORTED_RECURRENCE': 'Sesetengah peraturan ulangan tidak disokong.',
  'import.consentTitle': 'Baca halaman ini?', 'import.consentFixture': 'Ekstrak demo: {{count}} halaman diproses oleh logik contoh tempatan. Tiada apa keluar dari peranti ini.',

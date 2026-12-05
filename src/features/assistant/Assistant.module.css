@@ -426,6 +426,9 @@
   padding: 2px 6px;
   align-self: flex-start;
 }
+.flag[data-info] {
+  background: var(--mn-accent-soft);
+}
 .evidence {
   font-size: var(--mn-fs-xs);
   color: var(--mn-text-faint);

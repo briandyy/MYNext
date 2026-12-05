@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Button, Checkbox, Group, TextInput } from '@mantine/core';
-import { TriangleAlert } from 'lucide-react';
+import { CalendarClock, TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Action, ExtractedCandidate, ImportIntent } from '@shared/contracts';
 import { actionsFromReview, formatLocalDate, formatWallClock, localDateOf, newId, reconcile, summarizeReview } from '@shared/domain';
@@ -13,6 +13,9 @@ import classes from './Assistant.module.css';
  * Review extracted rows before anything touches the plan (PRD §7.4). Users can edit, exclude, supply a term range
  * for weekly rows, and see duplicates/unresolved rows. Applying runs the deterministic local reconcile.
  */
+/** Reasons that explain what happened rather than ask for a fix. */
+const INFO_REASONS = new Set(['DEADLINE_FROM_CALENDAR']);
+
 export function CandidateReview({
   candidates: initial,
   intent,
@@ -106,7 +109,12 @@ export function CandidateReview({
               <div className={classes.candBody}>
                 <TextInput size="xs" value={c.title ?? ''} placeholder={t('import.untitled')} onChange={(e) => edit(id, { title: e.currentTarget.value })} disabled={applied} aria-label={t('event.title')} />
                 <div className={classes.candGrid}>
-                  {c.localDate || !c.weekday ? (
+                  {c.kind === 'task' ? (
+                    <>
+                      <DateField label={t('task.dueDate')} value={c.dueDate} onChange={(v) => edit(id, { dueDate: v })} />
+                      <TimeField label={t('task.dueTimeOptional')} value={c.dueLocal ?? ''} onChange={(v) => edit(id, { dueLocal: v || null })} />
+                    </>
+                  ) : c.localDate || !c.weekday ? (
                     <DateField label={t('event.date')} value={c.localDate} onChange={(v) => edit(id, { localDate: v })} />
                   ) : (
                     <span className={classes.candWeekly}>{t('import.everyWeekday', { day: weekdayName(c.weekday) })}</span>
@@ -124,8 +132,8 @@ export function CandidateReview({
                   {c.notice?.originalStartLocal && <> · {t('import.was', { time: formatWallClock(c.notice.originalStartLocal, fmt) })}</>}
                 </span>
                 {[...new Set([...c.ambiguityCodes, ...it.reasons])].map((r) => (
-                  <span key={r} className={classes.flag}>
-                    <TriangleAlert size={12} aria-hidden /> {t(`import.reason.${r}`, { defaultValue: r })}
+                  <span key={r} className={classes.flag} data-info={INFO_REASONS.has(r) || undefined}>
+                    {INFO_REASONS.has(r) ? <CalendarClock size={12} aria-hidden /> : <TriangleAlert size={12} aria-hidden />} {t(`import.reason.${r}`, { defaultValue: r })}
                   </span>
                 ))}
                 {c.sourceRefs[0]?.evidence && (

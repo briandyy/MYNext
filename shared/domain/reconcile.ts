@@ -37,7 +37,7 @@ export interface ReconcileInput {
 }
 
 function rowKey(c: ExtractedCandidate): string {
-  return [c.kind, normalizeLabel(c.title), c.localDate, c.weekday, c.startLocal, c.endLocal, normalizeLabel(c.locationLabel)].join('|');
+  return [c.kind, normalizeLabel(c.title), c.localDate, c.weekday, c.startLocal, c.endLocal, c.dueDate, c.dueLocal, normalizeLabel(c.locationLabel)].join('|');
 }
 
 export function findSeriesMatch(ws: Workspace, title: string, weekday: number): Series[] {
@@ -83,7 +83,13 @@ export function reconcile(input: ReconcileInput): ReviewItem[] {
         items.push({ ...base, status: 'unresolved', reasons: [...reasons, 'MISSING_TITLE'], defaultSelected: false });
         continue;
       }
-      const dup = ws.tasks.find((t) => normalizeLabel(t.title) === normalizeLabel(c.title) && (t.dueDate ?? null) === c.dueDate && t.status !== 'cancelled');
+      const dueAt = c.dueDate && c.dueLocal ? zonedToInstant(c.dueDate, c.dueLocal, tz) : null;
+      const dup = ws.tasks.find(
+        (t) =>
+          normalizeLabel(t.title) === normalizeLabel(c.title) &&
+          t.status !== 'cancelled' &&
+          (dueAt ? t.dueAt === dueAt : (t.dueDate ?? null) === c.dueDate && !t.dueAt),
+      );
       if (dup) {
         items.push({ ...base, status: 'duplicate', matchedEventId: dup.id, defaultSelected: false });
         continue;
@@ -95,7 +101,7 @@ export function reconcile(input: ReconcileInput): ReviewItem[] {
         importance: 'normal',
         status: 'open',
         origin: 'import',
-        ...(c.dueDate ? (c.dueLocal ? { dueAt: zonedToInstant(c.dueDate, c.dueLocal, tz) } : { dueDate: c.dueDate }) : {}),
+        ...(dueAt ? { dueAt } : c.dueDate ? { dueDate: c.dueDate } : {}),
       };
       if (!c.dueDate) reasons.push('MISSING_DATE');
       items.push({ ...base, status: 'new', action: { type: 'CREATE_TASK', task }, defaultSelected: true });

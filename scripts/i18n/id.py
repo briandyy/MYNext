@@ -191,7 +191,7 @@ ID = {
  'import.reason.AMBIGUOUS_MATCH': 'Cocok dengan lebih dari satu acara', 'import.reason.NO_MATCH': 'Tidak ada yang cocok di rencana', 'import.reason.CONFLICT': 'Bentrok dengan rencana',
  'import.reason.DUPLICATE_IN_DOCUMENT': 'Berulang di dokumen', 'import.reason.MISSING_TITLE': 'Judul tidak ada', 'import.reason.UNSUPPORTED_NOTICE': 'Pengumuman tidak dipahami',
  'import.reason.UNSUPPORTED_RECURRENCE': 'Pola pengulangan tidak didukung', 'import.reason.ALL_DAY_REVIEW': 'Sepanjang hari — cek dulu', 'import.reason.UNKNOWN_KIND': 'Tidak yakin ini apa',
- 'import.reason.DATE_FORMAT_ASSUMED_DMY': 'Dibaca sebagai hari/bulan/tahun', 'import.reason.END_BEFORE_START': 'Selesai sebelum mulai', 'import.reason.EMPTY_RANGE': 'Rentang semester tidak berisi hari yang cocok',
+ 'import.reason.DATE_FORMAT_ASSUMED_DMY': 'Dibaca sebagai hari/bulan/tahun', 'import.reason.DEADLINE_FROM_CALENDAR': 'Tenggat — ditambahkan sebagai tugas', 'import.reason.END_BEFORE_START': 'Selesai sebelum mulai', 'import.reason.EMPTY_RANGE': 'Rentang semester tidak berisi hari yang cocok',
  'import.reason.HAS_EXCLUSIONS': 'Beberapa tanggal dilewati', 'import.warn.INVALID_DOCUMENT': 'File ini tidak bisa dibaca.', 'import.warn.CSV_NO_TITLE_COLUMN': 'Kolom judul tidak ditemukan di CSV.',
  'import.warn.TRUNCATED': 'Hanya {{max}} baris pertama yang dibaca.', 'import.warn.UNSUPPORTED_RECURRENCE': 'Beberapa aturan pengulangan tidak didukung.',
  'import.consentTitle': 'Baca halaman ini?', 'import.consentFixture': 'Ekstraksi demo: {{count}} halaman diproses oleh logika contoh lokal. Tidak ada yang keluar dari perangkat ini.',

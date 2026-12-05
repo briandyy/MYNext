@@ -169,6 +169,20 @@ test('Assistant: ICS parsed locally without consent', async ({ page }, info) => 
   await expect(page.getByText('1 change imported')).toBeVisible();
 });
 
+test('Assistant: LMS calendar export — zero-length deadlines become tasks, not errors', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop-light' && info.project.name !== 'mobile-light', 'functional check');
+  await openAssistant(page);
+  await page.locator('input[type=file][multiple]').setInputFiles(join(HERE, 'files', 'lms-deadlines.ics'));
+  await page.getByRole('button', { name: 'Send' }).click();
+  await expect(page.getByText('Found in your document')).toBeVisible();
+  await expect(page.getByText('Ends before it starts')).toHaveCount(0);
+  await expect(page.getByText('Deadline — added as a task')).toHaveCount(2);
+  await expect(page.getByLabel('Due date').first()).toBeVisible();
+  await shot(page, info, '19-assistant-lms-deadlines');
+  await page.getByRole('button', { name: /^Add 3 changes/ }).click();
+  await expect(page.getByText('3 changes imported')).toBeVisible();
+});
+
 test('Settings: appearance and language persist across reload', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop-light' && info.project.name !== 'mobile-light', 'functional check');
   await page.getByRole('button', { name: 'Settings' }).click();

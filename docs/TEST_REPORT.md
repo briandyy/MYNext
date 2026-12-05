@@ -10,9 +10,9 @@ Run date: 2026-12-05.
 | Command | Result |
 |---|---|
 | `npx tsc -p tsconfig.json --noEmit` (`npm run typecheck`) | **0 errors** |
-| `npm test` (Vitest) | **41 passed / 41**, in 3 files: domain, contracts, i18n |
+| `npm test` (Vitest) | **42 passed / 42**, in 3 files: domain, contracts, i18n. Re-run on 2026-12-06 after the ICS deadline fix. |
 | `npm run build` (`tsc -b && vite build`) | **Success**. Warning: `index-*.js` is 1,109.77 kB (349.20 kB gzip), which exceeds the 900 kB advisory limit. |
-| `npm run build && npx playwright test` | **25 passed, 0 failed, 11 skipped** (2.8 min, 1 worker) |
+| `npm run build && npx playwright test` | **27 passed, 0 failed, 13 skipped** (2.8 min, 1 worker). Re-run on 2026-12-06 after adding the LMS-deadline test; the first run had 25 passed and 11 skipped. |
 
 Playwright starts `vite preview` on the built `dist/`, so run `npm run build` first. Low-memory machines may need `NODE_OPTIONS=--max-old-space-size=1500`.
 
@@ -103,6 +103,7 @@ Screenshots in `docs/screenshots/<project>/` were opened and reviewed after the 
 - Toasts covered the mobile tab bar and the assistant composer. Toasts now appear at the top on phones.
 - Filled primary buttons in dark mode had white text on a light accent. They now use `--mn-accent-ink`.
 - Demo-map station labels overlapped in central KL, and were unreadable (~6 px) on phones. The fix adds pan and zoom, collision-avoiding labels, and screen-constant label size.
+- **Found by a user (2026-12-06):** importing a real Moodle (PutraBLAST) calendar export rejected every deadline with "Ends before it starts". Moodle writes deadlines and quiz open/close markers as `DTEND = DTSTART`. These zero-length events are now imported as **tasks due at that time**, with the label "Deadline — added as a task". The review UI shows a due date and time for task rows. Re-importing the same file is a no-op, because the duplicate check now compares `dueAt`. Evidence shows the course code and title instead of the UID. Covered by a unit test and by the E2E test `lms-deadlines.ics`. The user's real export (20 events) was checked locally: all 20 became "new" with correct MYT times. The file is git-ignored and was not committed.
 - A 0 m walking leg was shown when the origin is the station. Such legs are now dropped.
 - Choosing an autocomplete place did not attach its coordinates, so no route was computed. Fixed.
 

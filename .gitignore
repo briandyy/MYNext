@@ -36,3 +36,8 @@ __pycache__/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# personal files dropped in the repo root for debugging (real schedules/screenshots — never publish)
+/icalexport*.ics
+/*.png
+/*.jpg

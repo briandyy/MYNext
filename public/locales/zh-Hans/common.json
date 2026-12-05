@@ -640,6 +640,7 @@
       "ALL_DAY_REVIEW": "全天——请确认",
       "UNKNOWN_KIND": "无法判断类型",
       "DATE_FORMAT_ASSUMED_DMY": "按 日/月/年 读取",
+      "DEADLINE_FROM_CALENDAR": "截止时间——已添加为任务",
       "END_BEFORE_START": "结束早于开始",
       "EMPTY_RANGE": "学期范围内没有对应日期",
       "HAS_EXCLUSIONS": "部分日期已跳过"

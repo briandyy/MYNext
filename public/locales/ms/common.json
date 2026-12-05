@@ -640,6 +640,7 @@
       "ALL_DAY_REVIEW": "Sepanjang hari — semak",
       "UNKNOWN_KIND": "Tidak pasti apa ini",
       "DATE_FORMAT_ASSUMED_DMY": "Dibaca sebagai hari/bulan/tahun",
+      "DEADLINE_FROM_CALENDAR": "Tarikh akhir — ditambah sebagai tugasan",
       "END_BEFORE_START": "Tamat sebelum mula",
       "EMPTY_RANGE": "Julat semester tiada hari sepadan",
       "HAS_EXCLUSIONS": "Sesetengah tarikh dilangkau"

@@ -663,6 +663,7 @@
       "ALL_DAY_REVIEW": "All-day — check it",
       "UNKNOWN_KIND": "Not sure what this is",
       "DATE_FORMAT_ASSUMED_DMY": "Read as day/month/year",
+      "DEADLINE_FROM_CALENDAR": "Deadline — added as a task",
       "END_BEFORE_START": "Ends before it starts",
       "EMPTY_RANGE": "Term range has no matching days",
       "HAS_EXCLUSIONS": "Some dates skipped"
