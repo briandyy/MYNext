@@ -1,0 +1,38 @@
+# dependencies & build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+test-results/
+playwright-report/
+blob-report/
+
+# secrets & local tooling — never publish
+.env
+.env.*
+!.env.example
+.dev.vars
+.mcp.json
+.claude/
+.local/
+.playwright-mcp/
+.wrangler/
+
+# third-party reference documents (rights not cleared for redistribution; kept locally)
+ATOX_*Participant_Handbook*.pdf
+Network-Alignment-Map-2026*.pdf
+atox criteria.jpg
+# working PRD names the production OTP host; mascot source photos include legacy kiosk branding.
+# Both stay local; derived mascot crops live in src/assets/mascot (see docs/ASSET_SOURCES.md).
+MYNext-PRD-v*.md
+referensi maskot *.jpg
+
+# OS/editor
+.DS_Store
+*.log
+__pycache__/
+*.pyc
+.idea/
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,134 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--mn-surface);
+  border-radius: var(--mn-radius-sm);
+}
+.skip:focus {
+  left: 8px;
+}
+.topbar {
+  flex: none;
+  height: var(--mn-topbar-h);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 12px 0 16px;
+  background: var(--mn-surface);
+  border-bottom: 1px solid var(--mn-border);
+  padding-top: env(safe-area-inset-top);
+  box-sizing: content-box;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.wordmark {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+.tabs {
+  display: flex;
+  gap: 2px;
+  margin-left: 16px;
+  height: 100%;
+}
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 14px;
+  font-size: var(--mn-fs-md);
+  font-weight: 550;
+  color: var(--mn-text-muted);
+}
+.tab:hover {
+  color: var(--mn-text);
+}
+.tab[data-active] {
+  color: var(--mn-text);
+}
+.tab[data-active]::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--mn-accent);
+}
+.actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tapirBtn {
+  padding-left: 6px;
+}
+.banner {
+  flex: none;
+  padding: 8px 16px;
+  font-size: var(--mn-fs-sm);
+  background: var(--mn-warn-soft);
+  color: var(--mn-text);
+  border-bottom: 1px solid var(--mn-border);
+}
+.main {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  outline: none;
+}
+.loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+.bottomnav {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: var(--mn-bottomnav-h);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: content-box;
+  background: var(--mn-surface);
+  border-top: 1px solid var(--mn-border);
+}
+.bottomItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: var(--mn-fs-xs);
+  font-weight: 550;
+  color: var(--mn-text-muted);
+}
+.bottomItem[data-active] {
+  color: var(--mn-accent);
+}
+@media (max-width: 62em) {
+  .topbar {
+    padding: 0 4px 0 12px;
+    gap: 8px;
+  }
+  .actions {
+    gap: 0;
+  }
+}

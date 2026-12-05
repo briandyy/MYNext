@@ -1,0 +1,32 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--mn-radius-xs);
+  font-size: var(--mn-fs-xs);
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--mn-text-muted);
+  background: var(--mn-surface-2);
+}
+.badge[data-kind='demo'],
+.badge[data-kind='demoAssistant'],
+.badge[data-kind='demoExtraction'] {
+  color: var(--mn-demo);
+  background: var(--mn-demo-soft);
+}
+.badge[data-kind='manual'] {
+  color: var(--mn-travel);
+  background: var(--mn-travel-soft);
+}
+.badge[data-kind='live'] {
+  color: var(--mn-ok);
+  background: color-mix(in srgb, var(--mn-ok) 14%, transparent);
+}
+.badge[data-kind='stale'],
+.badge[data-kind='unavailable'] {
+  color: var(--mn-warn);
+  background: var(--mn-warn-soft);
+}

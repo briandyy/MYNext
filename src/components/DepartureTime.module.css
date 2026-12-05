@@ -1,0 +1,27 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 84px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.big {
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.clock {
+  font-size: var(--mn-fs-sm);
+  color: var(--mn-text-muted);
+}
+.freq {
+  font-size: var(--mn-fs-md);
+  font-weight: 600;
+}
+.muted {
+  font-size: var(--mn-fs-md);
+  color: var(--mn-text-muted);
+}

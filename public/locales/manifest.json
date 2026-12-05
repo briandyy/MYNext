@@ -1,0 +1,9 @@
+{
+  "defaultLocale": "en",
+  "locales": [
+    { "id": "en", "label": "English", "dir": "ltr", "intl": "en", "timeLocale": "en-US", "weekStartsOn": 1 },
+    { "id": "ms", "label": "Bahasa Melayu", "dir": "ltr", "intl": "ms", "timeLocale": "en-US", "weekStartsOn": 1 },
+    { "id": "id", "label": "Bahasa Indonesia", "dir": "ltr", "intl": "id", "timeLocale": "en-US", "weekStartsOn": 1 },
+    { "id": "zh-Hans", "label": "简体中文", "dir": "ltr", "intl": "zh-Hans", "timeLocale": "zh-Hans", "weekStartsOn": 1 }
+  ]
+}

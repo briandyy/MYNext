@@ -1,0 +1,12 @@
+.round {
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  background: #1a1a1a;
+  box-shadow: 0 0 0 1px var(--mn-border);
+}
+.free {
+  object-fit: contain;
+  flex: none;
+  user-select: none;
+}

@@ -1,0 +1,27 @@
+.section {
+  min-width: 0;
+}
+.h {
+  margin: 0 0 8px;
+  font-size: var(--mn-fs-md);
+  font-weight: 650;
+}
+.p {
+  margin: 0;
+  font-size: var(--mn-fs-sm);
+  color: var(--mn-text-muted);
+  line-height: 1.5;
+}
+.small {
+  margin: 4px 0 0;
+  font-size: var(--mn-fs-xs);
+  color: var(--mn-text-faint);
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--mn-fs-md);
+  font-weight: 600;
+  min-height: 32px;
+}

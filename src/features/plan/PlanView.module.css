@@ -1,0 +1,330 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--mn-surface);
+}
+.toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--mn-border);
+  flex-wrap: wrap;
+}
+.tools {
+  margin-left: auto;
+}
+.title {
+  margin-left: 8px;
+  padding: 4px 8px;
+  border-radius: var(--mn-radius-sm);
+  font-size: var(--mn-fs-lg);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.title:hover {
+  background: var(--mn-surface-2);
+}
+.p {
+  margin: 0;
+  font-size: var(--mn-fs-md);
+  color: var(--mn-text-muted);
+  line-height: 1.45;
+}
+.small {
+  margin: 0;
+  font-size: var(--mn-fs-xs);
+  color: var(--mn-text-faint);
+}
+.strip {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--mn-border);
+}
+.stripDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 48px;
+  justify-content: center;
+  border-radius: var(--mn-radius-sm);
+  font-size: var(--mn-fs-xs);
+  color: var(--mn-text-muted);
+}
+.stripDay strong {
+  font-size: var(--mn-fs-lg);
+  color: var(--mn-text);
+  font-weight: 600;
+}
+.stripDay[data-today] strong {
+  color: var(--mn-accent);
+}
+.stripDay[data-active] {
+  background: var(--mn-accent);
+  color: var(--mn-accent-ink);
+}
+.stripDay[data-active] strong {
+  color: var(--mn-accent-ink);
+}
+
+/* ---- FullCalendar theme via tokens ---- */
+.cal {
+  flex: 1;
+  min-height: 0;
+  padding: 0 8px 8px 0;
+  --fc-border-color: var(--mn-border);
+  --fc-page-bg-color: var(--mn-surface);
+  --fc-neutral-bg-color: var(--mn-surface-2);
+  --fc-today-bg-color: color-mix(in srgb, var(--mn-accent) 5%, transparent);
+  --fc-now-indicator-color: var(--mn-danger);
+  --fc-highlight-color: var(--mn-accent-soft);
+  --fc-small-font-size: var(--mn-fs-xs);
+  --fc-event-border-color: transparent;
+  --fc-event-text-color: var(--mn-text);
+  --fc-event-bg-color: var(--mn-event-soft);
+  font-size: var(--mn-fs-sm);
+}
+.cal :global(.fc) {
+  height: 100%;
+  font-family: var(--mn-font);
+  color: var(--mn-text);
+}
+.cal :global(.fc-scrollgrid) {
+  border-left: 0;
+  border-top: 0;
+}
+.cal :global(.fc-col-header-cell) {
+  padding: 6px 0;
+  border-left: 0;
+  border-right: 0;
+}
+.cal :global(.fc-timegrid-slot) {
+  height: 2.4em;
+}
+.cal :global(.fc-timegrid-slot-minor) {
+  border-top-style: dotted;
+}
+.cal :global(.fc-timegrid-slot-label-cushion),
+.cal :global(.fc-timegrid-axis-cushion) {
+  font-size: var(--mn-fs-xs);
+  color: var(--mn-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cal :global(.fc-daygrid-day-number) {
+  font-size: var(--mn-fs-sm);
+  color: var(--mn-text-muted);
+  padding: 6px 8px;
+}
+.cal :global(.fc-day-today .fc-daygrid-day-number) {
+  color: var(--mn-accent);
+  font-weight: 700;
+}
+.cal :global(.fc-day-other .fc-daygrid-day-number) {
+  opacity: 0.5;
+}
+.cal :global(.fc-col-header-cell-cushion),
+.cal :global(.fc-daygrid-day-number) {
+  text-decoration: none;
+}
+.cal :global(.fc-daygrid-more-link) {
+  font-size: var(--mn-fs-xs);
+  color: var(--mn-text-muted);
+}
+.cal :global(.fc-event-main) {
+  color: var(--mn-text);
+}
+.cal :global(.fc-event) {
+  border-radius: 6px;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  cursor: pointer;
+}
+.cal :global(.fc-event:focus-visible) {
+  outline: 2px solid var(--mn-focus);
+  outline-offset: 1px;
+}
+.cal :global(.fc-v-event),
+.cal :global(.fc-h-event),
+.cal :global(.fc-daygrid-event) {
+  background: var(--k-soft, var(--mn-event-soft));
+  color: var(--mn-text);
+  border-left: 3px solid var(--k, var(--mn-event));
+}
+.cal :global(.fc-daygrid-dot-event) {
+  background: transparent;
+  border-left: 0;
+}
+.cal :global(.fc-daygrid-event-dot) {
+  border-color: var(--k, var(--mn-event));
+}
+.cal :global(.k-event) {
+  --k: var(--mn-event);
+  --k-soft: var(--mn-event-soft);
+}
+.cal :global(.k-travel) {
+  --k: var(--mn-travel);
+  --k-soft: var(--mn-travel-soft);
+}
+.cal :global(.k-taskBlock) {
+  --k: var(--mn-task);
+  --k-soft: var(--mn-task-soft);
+}
+.cal :global(.k-unavailable) {
+  --k: var(--mn-unavailable);
+  --k-soft: repeating-linear-gradient(135deg, var(--mn-unavailable-soft) 0 6px, transparent 6px 12px);
+}
+.cal :global(.is-flex) {
+  border-left-style: dashed !important;
+}
+.cal :global(.s-completed),
+.cal :global(.s-missed),
+.cal :global(.s-cancelled) {
+  opacity: 0.55;
+}
+.cal :global(.s-cancelled) .evTitle,
+.cal :global(.s-missed) .evTitle {
+  text-decoration: line-through;
+}
+.cal :global(.fc-timegrid-now-indicator-line) {
+  border-width: 2px 0 0;
+}
+.cal :global(.fc-highlight) {
+  background: var(--fc-highlight-color);
+}
+.cal :global(.fc-timegrid-event-harness-inset .fc-timegrid-event) {
+  box-shadow: 0 0 0 1px var(--mn-surface);
+}
+
+.dh {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-weight: 550;
+  color: var(--mn-text-muted);
+  font-size: var(--mn-fs-xs);
+}
+.dhNum {
+  font-size: var(--mn-fs-lg);
+  color: var(--mn-text);
+  font-weight: 600;
+  min-width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.dh[data-today] .dhNum {
+  background: var(--mn-accent);
+  color: var(--mn-accent-ink);
+}
+.ev {
+  display: flex;
+  flex-direction: column;
+  padding: 3px 6px;
+  overflow: hidden;
+  height: 100%;
+  min-width: 0;
+}
+.evTitle {
+  font-weight: 600;
+  font-size: var(--mn-fs-xs);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.evTime {
+  font-size: 0.6875rem;
+  color: var(--mn-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.evTag {
+  font-size: 0.625rem;
+  color: var(--mn-travel);
+  font-weight: 600;
+}
+
+/* task drawer */
+.taskList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.taskItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--mn-border);
+}
+.taskItem[data-done] {
+  opacity: 0.6;
+}
+.taskMain {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.taskTitle {
+  font-weight: 550;
+  font-size: var(--mn-fs-md);
+}
+.taskMeta {
+  font-size: var(--mn-fs-sm);
+  color: var(--mn-text-muted);
+}
+.bar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--mn-surface-3);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--mn-task);
+}
+.doneToggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: var(--mn-fs-sm);
+  font-weight: 550;
+  color: var(--mn-text-muted);
+  min-height: 36px;
+}
+
+@media (max-width: 48em) {
+  .toolbar {
+    padding: 8px 10px;
+  }
+  .title {
+    margin-left: 2px;
+    font-size: var(--mn-fs-md);
+    max-width: 46vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cal {
+    padding-right: 4px;
+  }
+}

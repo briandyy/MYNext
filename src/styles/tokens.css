@@ -1,0 +1,97 @@
+/* MYNext design tokens — single source for colour, type, shape, motion. Light and dark are defined separately. */
+:root {
+  --mn-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --mn-fs-xs: 0.75rem;
+  --mn-fs-sm: 0.8125rem;
+  --mn-fs-md: 0.875rem;
+  --mn-fs-lg: 1rem;
+  --mn-fs-xl: 1.25rem;
+  --mn-fs-2xl: 1.75rem;
+  --mn-radius-xs: 6px;
+  --mn-radius-sm: 8px;
+  --mn-radius-lg: 14px;
+  --mn-touch: 44px;
+  --mn-topbar-h: 56px;
+  --mn-bottomnav-h: 60px;
+  --mn-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --mn-dur: 180ms;
+}
+
+:root,
+[data-mantine-color-scheme='light'] {
+  --mn-canvas: #f6f5f2;
+  --mn-surface: #ffffff;
+  --mn-surface-2: #efeeea;
+  --mn-surface-3: #e6e4de;
+  --mn-border: #e2e0da;
+  --mn-border-strong: #cfccc4;
+  --mn-text: #1a1a1c;
+  --mn-text-muted: #5f5e66;
+  --mn-text-faint: #75747b;
+  --mn-accent: #2d55d8;
+  --mn-accent-hover: #2447bd;
+  --mn-accent-soft: #e8edfc;
+  --mn-accent-ink: #ffffff;
+  --mn-focus: #2d55d8;
+  --mn-event: #2d55d8;
+  --mn-event-soft: #eaeefc;
+  --mn-travel: #0f7a6c;
+  --mn-travel-soft: #e3f3f0;
+  --mn-task: #a35c00;
+  --mn-task-soft: #fbf0df;
+  --mn-unavailable: #6e6d74;
+  --mn-unavailable-soft: #ecebe8;
+  --mn-ok: #1d7a3a;
+  --mn-warn: #9a5b00;
+  --mn-warn-soft: #fdf3e2;
+  --mn-danger: #c0302b;
+  --mn-danger-soft: #fceceb;
+  --mn-demo: #6a4fb3;
+  --mn-demo-soft: #f1edfa;
+  --mn-overlay: rgba(20, 20, 24, 0.32);
+  --mn-shadow-pop: 0 8px 28px rgba(20, 20, 30, 0.14), 0 1px 3px rgba(20, 20, 30, 0.08);
+  --mn-map-bg: #f1f0ec;
+  --mn-map-land: #ecebe6;
+  --mn-map-water: #d5e2ef;
+  --mn-map-road: #ffffff;
+  --mn-map-grid: #e0ded8;
+}
+
+[data-mantine-color-scheme='dark'] {
+  --mn-canvas: #121214;
+  --mn-surface: #1b1b1e;
+  --mn-surface-2: #242428;
+  --mn-surface-3: #2d2d32;
+  --mn-border: #2e2e33;
+  --mn-border-strong: #3d3d44;
+  --mn-text: #ececee;
+  --mn-text-muted: #a2a2ab;
+  --mn-text-faint: #8a8a93;
+  --mn-accent: #8aa6ff;
+  --mn-accent-hover: #a3b9ff;
+  --mn-accent-soft: #232b45;
+  --mn-accent-ink: #0e1530;
+  --mn-focus: #a9beff;
+  --mn-event: #8aa6ff;
+  --mn-event-soft: #222a42;
+  --mn-travel: #4fc7b4;
+  --mn-travel-soft: #18302d;
+  --mn-task: #f0b25a;
+  --mn-task-soft: #33281a;
+  --mn-unavailable: #9a9aa3;
+  --mn-unavailable-soft: #27272b;
+  --mn-ok: #6fd18e;
+  --mn-warn: #f0b25a;
+  --mn-warn-soft: #33281a;
+  --mn-danger: #ff8a84;
+  --mn-danger-soft: #3a2120;
+  --mn-demo: #b9a4f2;
+  --mn-demo-soft: #2a2440;
+  --mn-overlay: rgba(0, 0, 0, 0.55);
+  --mn-shadow-pop: 0 10px 32px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --mn-map-bg: #19191c;
+  --mn-map-land: #1e1f22;
+  --mn-map-water: #15212e;
+  --mn-map-road: #2c2d31;
+  --mn-map-grid: #26272b;
+}
