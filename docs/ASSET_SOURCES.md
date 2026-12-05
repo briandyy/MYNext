@@ -7,7 +7,7 @@ The derived crops below were produced with a local Pillow script in Session A. O
 
 | File | Source | Processing |
 |---|---|---|
-| `src/assets/mascot/tapir-rest.webp` | reference 1, tapir only | crop (sign excluded), flood-fill background removal, purple sign remnants dropped, 320 px wide |
+| `src/assets/mascot/tapir-rest.webp` | clean transparent PNG of the same tapir, supplied by the owner on 2026-12-06 (replaces the reference-1 cutout, which had holes and cropped feet) | trimmed to the tapir, 480 px wide, body alpha set to fully opaque |
 | `src/assets/mascot/tapir-worried.webp` | reference 2 | background knock-out, trim, 360 px wide |
 | `src/assets/mascot/tapir-worried-avatar.webp` | reference 2, face area | crop, 192×192 (round mask in CSS) |
 | `src/assets/mascot/tapir-hello.webp` | reference 3 | crop, 360×360 (dark studio background kept, because a black tapir cannot be keyed off black) |

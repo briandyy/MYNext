@@ -10,7 +10,7 @@ const SRC: Record<MascotState, { src: string; w: number; h: number; round: boole
   ready: { src: helloAvatar, w: 192, h: 192, round: true },
   success: { src: helloAvatar, w: 192, h: 192, round: true },
   concern: { src: worriedAvatar, w: 192, h: 192, round: true },
-  rest: { src: rest, w: 320, h: 224, round: false },
+  rest: { src: rest, w: 480, h: 395, round: false },
   concernFull: { src: worried, w: 360, h: 470, round: false },
 };
 
