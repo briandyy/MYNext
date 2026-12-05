@@ -119,6 +119,13 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/* "All day" label in the time axis: wrap (e.g. "Sepanjang / hari") instead of being clipped on narrow phones */
+.cal :global(.fc-timegrid-axis-cushion) {
+  white-space: normal;
+  text-align: right;
+  line-height: 1.2;
+  max-width: 64px;
+}
 .cal :global(.fc-daygrid-day-number) {
   font-size: var(--mn-fs-sm);
   color: var(--mn-text-muted);

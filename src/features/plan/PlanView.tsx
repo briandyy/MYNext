@@ -265,7 +265,8 @@ export default function PlanView() {
           moreLinkContent={(arg) => t('plan.more', { count: arg.num })}
           dayHeaderContent={dayHeader}
           dayHeaders={!(mobile && view === 'timeGridDay')}
-          dayCellContent={(arg) => formatLocalDate(arg.date.toISOString().slice(0, 10), fmt.locale, { day: 'numeric' })}
+          // month cells only: FullCalendar also calls this for the all-day row of week/day views, where the header already shows the date
+          dayCellContent={(arg) => (arg.view.type === 'dayGridMonth' ? formatLocalDate(arg.date.toISOString().slice(0, 10), fmt.locale, { day: 'numeric' }) : null)}
           eventContent={eventContent}
           datesSet={onDatesSet}
           select={(arg: DateSelectArg) => {

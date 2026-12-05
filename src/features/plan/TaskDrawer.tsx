@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Button, Checkbox, Drawer, Group, UnstyledButton, Collapse } from '@mantine/core';
 import { ChevronDown, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { formatLocalDate, localDateOf, eventsInRange } from '@shared/domain';
+import { formatClock, formatLocalDate, localDateOf, eventsInRange } from '@shared/domain';
 import { useStore } from '@/app/store';
 import { useUi } from '@/app/ui';
 import classes from './PlanView.module.css';
@@ -40,7 +40,11 @@ export function TaskDrawer({ opened, onClose }: { opened: boolean; onClose: () =
               <UnstyledButton className={classes.taskMain} onClick={() => ui.openEditor({ kind: 'task', task })}>
                 <span className={classes.taskTitle}>{task.title}</span>
                 <span className={classes.taskMeta}>
-                  {task.dueAt || task.dueDate ? t('task.due', { date: formatLocalDate(task.dueDate ?? localDateOf(task.dueAt!, fmt.timezone), fmt.locale, { weekday: 'short', day: 'numeric', month: 'short' }) }) : t('task.noDue')}
+                  {task.dueAt
+                    ? t('task.dueAt', { when: `${formatLocalDate(localDateOf(task.dueAt, fmt.timezone), fmt.locale, { weekday: 'short', day: 'numeric', month: 'short' })} ${formatClock(task.dueAt, fmt)}` })
+                    : task.dueDate
+                      ? t('task.due', { date: formatLocalDate(task.dueDate, fmt.locale, { weekday: 'short', day: 'numeric', month: 'short' }) })
+                      : t('task.noDue')}
                   {remaining !== null && <> · {t('task.remaining', { count: remaining })}</>}
                   {remaining === null && <> · {t('task.needsEstimate')}</>}
                 </span>

@@ -56,6 +56,8 @@ test('Plan: calendar with events, AM/PM labels, local plan preview', async ({ pa
   await expect(page.locator('.fc')).toBeVisible();
   await expect(page.locator('.fc-event').first()).toBeVisible();
   await expect(page.locator('.fc-timegrid-slot-label-cushion').filter({ hasText: /AM|PM/ }).first()).toBeVisible();
+  // regression: the all-day row of week/day views must not repeat the date already shown in the header
+  expect((await page.locator('.fc-timegrid .fc-daygrid-day-top').allInnerTexts()).join('').trim()).toBe('');
   await shot(page, info, '03-plan');
   await page.getByRole('button', { name: 'Plan time' }).click();
   await page.getByRole('button', { name: 'Preview plan' }).click();
@@ -181,6 +183,11 @@ test('Assistant: LMS calendar export — zero-length deadlines become tasks, not
   await shot(page, info, '19-assistant-lms-deadlines');
   await page.getByRole('button', { name: /^Add 3 changes/ }).click();
   await expect(page.getByText('3 changes imported')).toBeVisible();
+  // the task list shows the deadline's time, not just its date
+  await page.keyboard.press('Escape');
+  await go(page, 'Plan');
+  await page.getByRole('button', { name: 'Tasks' }).click();
+  await expect(page.getByRole('dialog', { name: 'Tasks' }).getByText('Due Wed, Dec 9 11:59 PM')).toBeVisible();
 });
 
 test('Settings: appearance and language persist across reload', async ({ page }, info) => {
