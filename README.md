@@ -16,6 +16,10 @@ An AI planner and mobility companion for people in the Klang Valley. Tell it wha
 
 ## Demo video
 
+
+https://github.com/user-attachments/assets/d01723dd-f7de-4c2e-9a2f-2725e55570fc
+
+
 <div align="center">
 
 <a href="public/demo/mynext-demo.mp4"><img src="docs/images/demo-preview.gif" alt="MYNext demo: example data, Plan time, Tapir proposal and undo, timetable PDF vision import, chat history, route comparison, rail station board, Bahasa Melayu and dark mode" width="100%" /></a>
