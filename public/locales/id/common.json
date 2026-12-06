@@ -526,7 +526,9 @@
     "tripNote": "Waktu sesuai jadwal kecuali ditandai lain.",
     "validThrough": "Jadwal berlaku sampai {{date}}",
     "demoMap": "Peta demo · halte sintetis, bukan cakupan sebenarnya",
-    "mapAria": "Peta transit demo"
+    "mapAria": "Peta transit demo",
+    "liveMapAria": "Peta dengan rute Anda dan stasiun kereta",
+    "stationHint": "Ketuk stasiun untuk melihat keberangkatan"
   },
   "mode": {
     "best": "Terbaik",

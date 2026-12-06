@@ -526,7 +526,9 @@
     "tripNote": "除非另有标注，均为时刻表时间。",
     "validThrough": "时刻表有效期至 {{date}}",
     "demoMap": "演示地图 · 合成站点，并非真实覆盖范围",
-    "mapAria": "演示交通地图"
+    "mapAria": "演示交通地图",
+    "liveMapAria": "显示路线和轨道车站的地图",
+    "stationHint": "点按车站查看发车信息"
   },
   "mode": {
     "best": "最佳",

@@ -544,7 +544,9 @@
     "tripNote": "Times are scheduled unless marked otherwise.",
     "validThrough": "Timetable valid until {{date}}",
     "demoMap": "Demo map · synthetic stops, not real coverage",
-    "mapAria": "Demo transit map"
+    "mapAria": "Demo transit map",
+    "liveMapAria": "Map with your route and rail stations",
+    "stationHint": "Tap a station for departures"
   },
   "mode": {
     "best": "Best",

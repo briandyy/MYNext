@@ -19,5 +19,5 @@
     "baseUrl": ".",
     "paths": { "@shared/*": ["shared/*"], "@/*": ["src/*"] }
   },
-  "include": ["src", "shared", "tests", "vite.config.ts", "playwright.config.ts"]
+  "include": ["src", "shared", "worker", "tests", "vite.config.ts", "playwright.config.ts"]
 }

@@ -2,7 +2,7 @@
   "name": "mynext",
   "private": true,
   "version": "0.1.0",
-  "description": "MYNext — Know what's next. Personal planning, mobility and an actionable assistant.",
+  "description": "MYNext \u2014 Know what's next. Personal planning, mobility and an actionable assistant.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -14,7 +14,10 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "i18n:check": "vitest run tests/i18n.test.ts",
-    "deploy": "npm run build && npx wrangler deploy"
+    "deploy": "npm run build && npx wrangler deploy",
+    "deploy:live": "VITE_API_MODE=http npm run build && npx wrangler deploy",
+    "dev:worker": "wrangler dev --local",
+    "gtfs:rail": "node scripts/gtfs/build-rail-catalog.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -30,6 +33,7 @@
     "@mantine/hooks": "9.9.0",
     "@mantine/notifications": "9.9.0",
     "dayjs": "1.11.23",
+    "hono": "^4.13.23",
     "i18next": "27.2.11",
     "ical.js": "2.2.1",
     "lucide-react": "1.88.0",

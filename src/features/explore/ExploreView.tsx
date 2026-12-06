@@ -163,7 +163,7 @@ export default function ExploreView() {
   const map =
     MAPBOX_TOKEN && api().mode === 'http' ? (
       <Suspense fallback={<div className={classes.mapWrap} />}>
-        <MapboxMap token={MAPBOX_TOKEN} route={selected ?? result?.routes[0] ?? null} origin={originC} destination={destC} dark={scheme === 'dark'} />
+        <MapboxMap token={MAPBOX_TOKEN} route={selected ?? result?.routes[0] ?? null} origin={originC} destination={destC} catalog={catalog} dark={scheme === 'dark'} onStop={(s) => setStop(s)} />
       </Suspense>
     ) : (
       <DemoMap catalog={catalog} route={selected ?? null} origin={originC} destination={destC} selectedStopId={stop?.stopId} onStop={(s) => setStop(s)} />

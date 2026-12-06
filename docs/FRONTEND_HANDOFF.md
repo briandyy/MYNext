@@ -1,6 +1,6 @@
 # Frontend handoff — Session A → Sessions B and C
 
-Session A delivered the complete frontend on fixtures. **Session B did not start automatically.** Do not start B or C without explicit instruction from the project owner.
+Session A delivered the complete frontend on fixtures. Session B (the Worker provider gateway) was later implemented on the owner's request: see `docs/BACKEND_HANDOFF.md`.
 
 **Before writing any code, the B or C agent must:**
 1. Read `AGENTS.md`, `docs/API_CONTRACT.md`, `docs/IMPLEMENTATION_STATUS.md` and the local PRD (`MYNext-PRD-v5.3.md`, which is git-ignored).

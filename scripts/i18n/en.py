@@ -206,7 +206,7 @@ EN = {
  'explore.departures': 'Departures', 'explore.departuresAt': 'Departures at {{name}}', 'explore.direction': 'Direction',
  'explore.noDepartures': 'No more departures for this direction today.', 'explore.openStation': 'Open {{name}}', 'explore.openTrip': 'Trip details for {{route}}',
  'explore.tripNote': 'Times are scheduled unless marked otherwise.', 'explore.validThrough': 'Timetable valid until {{date}}',
- 'explore.demoMap': 'Demo map · synthetic stops, not real coverage', 'explore.mapAria': 'Demo transit map',
+ 'explore.demoMap': 'Demo map · synthetic stops, not real coverage', 'explore.mapAria': 'Demo transit map', 'explore.liveMapAria': 'Map with your route and rail stations', 'explore.stationHint': 'Tap a station for departures',
  'leg.walk': 'Walk to {{to}} ({{distance}} m)', 'leg.wait': 'Wait at {{at}}', 'leg.transfer': 'Change at {{at}}',
  'leg.ride_one': '{{route}} to {{to}} · {{count}} stop', 'leg.ride_other': '{{route}} to {{to}} · {{count}} stops',
  'leg.car': 'Drive to {{to}}', 'leg.bike': 'Cycle to {{to}}', 'leg.bus': 'Bus to {{to}}', 'leg.rail': 'Train to {{to}}',

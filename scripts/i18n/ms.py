@@ -162,7 +162,7 @@ MS = {
  'explore.predictionNote': 'Berdasarkan trafik biasa, bukan keadaan langsung.', 'explore.departures': 'Perlepasan', 'explore.departuresAt': 'Perlepasan di {{name}}',
  'explore.direction': 'Arah', 'explore.noDepartures': 'Tiada lagi perlepasan untuk arah ini hari ini.', 'explore.openStation': 'Buka {{name}}',
  'explore.openTrip': 'Butiran perjalanan {{route}}', 'explore.tripNote': 'Masa adalah berjadual melainkan ditanda sebaliknya.', 'explore.validThrough': 'Jadual sah hingga {{date}}',
- 'explore.demoMap': 'Peta demo · hentian sintetik, bukan liputan sebenar', 'explore.mapAria': 'Peta transit demo',
+ 'explore.demoMap': 'Peta demo · hentian sintetik, bukan liputan sebenar', 'explore.mapAria': 'Peta transit demo', 'explore.liveMapAria': 'Peta dengan laluan anda dan stesen rel', 'explore.stationHint': 'Ketik stesen untuk melihat perlepasan',
  'leg.walk': 'Jalan kaki ke {{to}} ({{distance}} m)', 'leg.wait': 'Tunggu di {{at}}', 'leg.transfer': 'Tukar di {{at}}', 'leg.ride': '{{route}} ke {{to}} · {{count}} hentian',
  'leg.car': 'Memandu ke {{to}}', 'leg.bike': 'Berbasikal ke {{to}}', 'leg.bus': 'Bas ke {{to}}', 'leg.rail': 'Kereta api ke {{to}}',
  'routeWarning.FREQUENCY_BASED_TIMES': 'Masa kereta api berdasarkan kekerapan biasa, bukan jadual tepat.',

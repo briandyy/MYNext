@@ -31,6 +31,11 @@ The suite has 9 tests across 4 projects, which makes 36 slots. The skips are del
   - First run: **23 passed, 2 failed, 11 skipped.** Both failures were "PDF attachment" (desktop-light and mobile-light). The page thumbnails did not appear within the 8 s expect timeout, because the 1.3 MB PDF.js worker loaded slowly from a cold edge cache.
   - Re-running that test passed **3/3**. The thumbnail assertion now allows 20 s. No functional difference from the local build was found.
 
+## Session B: Worker backend (2026-12-06, local)
+
+- `tests/worker/worker.test.ts`: **46 tests**, offline, with mocked Mapbox / OTP 2.10 / Open-Meteo / W&B responses. They cover the envelope, validation, origin, body limits, rate limits, error mapping, rail frequency rules, vision mapping and the AI guard. The full Vitest run is **88 passed**.
+- Live checks through `wrangler dev --local`, plus 5 consecutive browser runs of the HTTP-mode frontend against the local Worker: **5/5 runs passed 8/8 steps**, with no console errors and no secrets in traffic. Details and the OTP network caveat are in [BACKEND_HANDOFF.md](BACKEND_HANDOFF.md#evidence-sanitized).
+
 ## Browser projects
 All four projects use timezone `Asia/Kuala_Lumpur` and a fixed clock of **Mon 7 Dec 2026, 9:40 AM**. The suite fails if anything is written to the browser console with error level.
 

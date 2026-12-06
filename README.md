@@ -75,6 +75,7 @@ docs/           design, UX flows, API contract, handoff, status, assets, test re
 - [UX flows](docs/UX-FLOWS.md)
 - [API contract](docs/API_CONTRACT.md)
 - [Frontend handoff](docs/FRONTEND_HANDOFF.md)
+- [Backend handoff (Worker gateway)](docs/BACKEND_HANDOFF.md)
 - [Implementation status (R01–R39)](docs/IMPLEMENTATION_STATUS.md)
 - [Test report](docs/TEST_REPORT.md)
 - [Asset sources](docs/ASSET_SOURCES.md)

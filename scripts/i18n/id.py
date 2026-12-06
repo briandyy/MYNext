@@ -162,7 +162,7 @@ ID = {
  'explore.predictionNote': 'Berdasarkan lalu lintas umum, bukan kondisi langsung.', 'explore.departures': 'Keberangkatan', 'explore.departuresAt': 'Keberangkatan di {{name}}',
  'explore.direction': 'Arah', 'explore.noDepartures': 'Tidak ada keberangkatan lagi ke arah ini hari ini.', 'explore.openStation': 'Buka {{name}}',
  'explore.openTrip': 'Detail perjalanan {{route}}', 'explore.tripNote': 'Waktu sesuai jadwal kecuali ditandai lain.', 'explore.validThrough': 'Jadwal berlaku sampai {{date}}',
- 'explore.demoMap': 'Peta demo · halte sintetis, bukan cakupan sebenarnya', 'explore.mapAria': 'Peta transit demo',
+ 'explore.demoMap': 'Peta demo · halte sintetis, bukan cakupan sebenarnya', 'explore.mapAria': 'Peta transit demo', 'explore.liveMapAria': 'Peta dengan rute Anda dan stasiun kereta', 'explore.stationHint': 'Ketuk stasiun untuk melihat keberangkatan',
  'leg.walk': 'Jalan ke {{to}} ({{distance}} m)', 'leg.wait': 'Tunggu di {{at}}', 'leg.transfer': 'Pindah di {{at}}', 'leg.ride': '{{route}} ke {{to}} · {{count}} halte',
  'leg.car': 'Menyetir ke {{to}}', 'leg.bike': 'Bersepeda ke {{to}}', 'leg.bus': 'Bus ke {{to}}', 'leg.rail': 'Kereta ke {{to}}',
  'routeWarning.FREQUENCY_BASED_TIMES': 'Waktu kereta berdasarkan frekuensi umum, bukan jadwal pasti.',

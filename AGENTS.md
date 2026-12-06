@@ -4,7 +4,7 @@ Read these before changing anything. The authoritative product spec is the local
 
 ## Session boundaries
 - **Session A (frontend on fixtures):** done. See `docs/IMPLEMENTATION_STATUS.md`.
-- **Session B (Worker provider gateway):** not started. **Do not start B or C** unless the owner explicitly asks.
+- **Session B (Worker provider gateway):** implemented on the owner's request (2026-12-06), tested locally, **not deployed**. See `docs/BACKEND_HANDOFF.md`. Do not deploy or upload secrets without the owner's explicit go-ahead.
 - Before implementing B or C:
   1. Read `docs/FRONTEND_HANDOFF.md` and `docs/API_CONTRACT.md`.
   2. Run the test commands.

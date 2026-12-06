@@ -526,7 +526,9 @@
     "tripNote": "Masa adalah berjadual melainkan ditanda sebaliknya.",
     "validThrough": "Jadual sah hingga {{date}}",
     "demoMap": "Peta demo · hentian sintetik, bukan liputan sebenar",
-    "mapAria": "Peta transit demo"
+    "mapAria": "Peta transit demo",
+    "liveMapAria": "Peta dengan laluan anda dan stesen rel",
+    "stationHint": "Ketik stesen untuk melihat perlepasan"
   },
   "mode": {
     "best": "Terbaik",

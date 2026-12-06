@@ -1,12 +1,28 @@
-// Session A: static frontend only (fixture mode, no Worker script, no secrets).
-// Session C adds `main` (Hono Worker) and routes /api/* to it — until then every unknown path serves the SPA.
+// MYNext: one Worker serves the SPA (static assets) and the Hono API under /api/v1 (Session B).
+// Secrets are NOT here: `wrangler secret put WANDB_API_KEY | MAPBOX_SERVER_TOKEN | OTP_GRAPHQL_URL | OTP_AUTH_TOKEN | OPEN_METEO_API_KEY`
+// (the OTP endpoint is kept out of this public repo on purpose)
+// in production, the git-ignored `.env` during `wrangler dev`.
 {
   "name": "mynext",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-05",
   "workers_dev": true,
   "routes": [{ "pattern": "mynext.lagisantai.my.id", "custom_domain": true }],
   "assets": {
     "directory": "./dist/",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // only the API runs the Worker first; every other path is the SPA (no Worker invocation)
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    "WANDB_BASE_URL": "https://api.inference.wandb.ai/v1",
+    "WANDB_MODEL": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "OPEN_METEO_BASE_URL": "https://api.open-meteo.com/v1",
+    "APP_TIMEZONE": "Asia/Kuala_Lumpur",
+    "ALLOWED_ORIGIN": "https://mynext.lagisantai.my.id,https://mynext.afiffebriandy-e59.workers.dev",
+    "AI_MAX_REQUESTS_PER_DAY": "300",
+    "AI_MAX_VISION_PAGES_PER_DAY": "100",
+    "PROVIDER_TIMEOUT_MS": "20000"
   }
 }

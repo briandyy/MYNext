@@ -162,7 +162,7 @@ ZH = {
  'explore.predictionNote': '基于一般路况，而非实时路况。', 'explore.departures': '发车信息', 'explore.departuresAt': '{{name}} 发车信息',
  'explore.direction': '方向', 'explore.noDepartures': '今天此方向已无班次。', 'explore.openStation': '打开{{name}}',
  'explore.openTrip': '{{route}} 行程详情', 'explore.tripNote': '除非另有标注，均为时刻表时间。', 'explore.validThrough': '时刻表有效期至 {{date}}',
- 'explore.demoMap': '演示地图 · 合成站点，并非真实覆盖范围', 'explore.mapAria': '演示交通地图',
+ 'explore.demoMap': '演示地图 · 合成站点，并非真实覆盖范围', 'explore.mapAria': '演示交通地图', 'explore.liveMapAria': '显示路线和轨道车站的地图', 'explore.stationHint': '点按车站查看发车信息',
  'leg.walk': '步行至{{to}}（{{distance}} 米）', 'leg.wait': '在{{at}}等候', 'leg.transfer': '在{{at}}换乘', 'leg.ride': '乘{{route}}至{{to}} · {{count}} 站',
  'leg.car': '驾车至{{to}}', 'leg.bike': '骑行至{{to}}', 'leg.bus': '乘公交至{{to}}', 'leg.rail': '乘列车至{{to}}',
  'routeWarning.FREQUENCY_BASED_TIMES': '列车时间基于一般班次间隔，而非精确时刻表。',
