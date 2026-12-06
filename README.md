@@ -19,15 +19,6 @@ An AI planner and mobility companion for people in the Klang Valley. Tell it wha
 
 https://github.com/user-attachments/assets/d01723dd-f7de-4c2e-9a2f-2725e55570fc
 
-
-<div align="center">
-
-<a href="public/demo/mynext-demo.mp4"><img src="docs/images/demo-preview.gif" alt="MYNext demo: example data, Plan time, Tapir proposal and undo, timetable PDF vision import, chat history, route comparison, rail station board, Bahasa Melayu and dark mode" width="100%" /></a>
-
-**[▶ Watch the full video with captions (1:50, MP4)](public/demo/mynext-demo.mp4)** · the animation above is the same video at 3× speed
-
-</div>
-
 Recorded on the live site (6 Dec 2026) with real providers: the AI answers, routes, map and station board in the video are live responses, not mock-ups. The timetable PDF is a synthetic test file.
 
 ![Explore: comparing walk, bike, car and transit from KL Sentral to Suria KLCC on a live Mapbox map with real Rapid KL stations](docs/images/explore-routes.webp)
