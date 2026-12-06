@@ -37,11 +37,12 @@ const PLAN = `query Plan($from: InputCoordinates!, $to: InputCoordinates!, $date
 const DEPARTURES = `query Departures($id: String!, $start: Long!, $range: Int!) {
   stop(id: $id) {
     gtfsId name
-    stoptimesForPatterns(startTime: $start, timeRange: $range, numberOfDepartures: 4, omitNonPickups: true) {
-      pattern { headsign directionId route { gtfsId shortName longName color mode } }
-      stoptimes { scheduledDeparture realtimeDeparture realtime serviceDay headsign trip { gtfsId } }
-    }
+    stoptimesForPatterns(startTime: $start, timeRange: $range, numberOfDepartures: 4, omitNonPickups: true) { ...Group }
   }
+}
+fragment Group on StoptimesInPattern {
+  pattern { headsign directionId route { gtfsId shortName longName color mode } }
+  stoptimes { scheduledDeparture realtimeDeparture realtime serviceDay headsign trip { gtfsId } }
 }`;
 
 const TRIP = `query Trip($id: String!, $date: String!) {
@@ -214,11 +215,12 @@ function toEstimate(it: OtpItinerary, n: number, req: RouteRequest, nowMs: numbe
 }
 
 type OtpStoptime = { scheduledDeparture: number; realtimeDeparture: number; realtime: boolean; serviceDay: number; headsign?: string | null; trip?: { gtfsId: string } | null };
+type OtpGroup = { pattern: { headsign?: string | null; directionId?: number | null; route: { gtfsId: string; shortName?: string | null; longName?: string | null; color?: string | null; mode?: string | null } }; stoptimes: OtpStoptime[] | null };
 type OtpDepartures = {
   stop: {
     gtfsId: string;
     name: string;
-    stoptimesForPatterns: { pattern: { headsign?: string | null; directionId?: number | null; route: { gtfsId: string; shortName?: string | null; longName?: string | null; color?: string | null; mode?: string | null } }; stoptimes: OtpStoptime[] }[];
+    stoptimesForPatterns: OtpGroup[] | null;
   } | null;
 };
 
@@ -229,12 +231,19 @@ export async function otpDepartures(url: string, token: string | undefined, q: {
   if (!data.stop) throw fail('DEPARTURES_UNAVAILABLE', false, 404);
   const fetchedAt = new Date(nowMs).toISOString();
   const all: (StopDeparture & { _t: number })[] = [];
-  for (const g of data.stop.stoptimesForPatterns) {
+  const groups = data.stop.stoptimesForPatterns ?? [];
+  // Live check (2026-12-06): the production OTP returned no stoptimes at every stop tried, for any date, even where
+  // its planner boards trips at that stop (stoptimesForServiceDate was empty too). An empty list from OTP is
+  // therefore not evidence of "no service": report the board as unavailable instead of a misleading empty one.
+  if (!groups.some((g) => g.stoptimes?.length)) throw fail('DEPARTURES_UNAVAILABLE', true, 502);
+  const endMs = afterMs + 4 * 3600000;
+  for (const g of groups) {
     const routeId = splitGtfsId(g.pattern.route.gtfsId)[1];
     const rail = g.pattern.route.mode !== 'BUS' ? railRouteFor(g.pattern.route.shortName) : undefined;
     const routeLabelText = clip([g.pattern.route.shortName, g.pattern.route.longName].filter(Boolean).join(' · ') || routeId, 120);
-    for (const st of g.stoptimes) {
+    for (const st of g.stoptimes ?? []) {
       const t = (st.serviceDay + st.scheduledDeparture) * 1000;
+      if (t < afterMs - 60000 || t > endMs) continue;
       if (localDateOf(t, tz) !== q.serviceDate && localDateOf(st.serviceDay * 1000 + 43200000, tz) !== q.serviceDate) continue;
       const direction = `Towards ${clip(st.headsign || g.pattern.headsign, 180) || '—'}`;
       const base = {

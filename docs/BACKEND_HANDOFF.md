@@ -1,6 +1,6 @@
 # Backend handoff: Session B (Worker provider gateway)
 
-Status on 2026-12-06: **implemented and tested locally (`wrangler dev --local`). Not deployed. No secrets uploaded.**
+Status on 2026-12-06: **deployed** to the `mynext` Worker (https://mynext.lagisantai.my.id) on the owner's request. Secrets `WANDB_API_KEY`, `MAPBOX_SERVER_TOKEN` and `OTP_GRAPHQL_URL` were uploaded with `wrangler secret put`. It was tested locally (`wrangler dev --local`) and then again in production; see "Production verification".
 Deploying and running `wrangler secret put` need the owner's explicit go-ahead.
 
 All evidence below is sanitized. No key, token or private URL appears in this file, the code, the fixtures or the logs.
@@ -42,7 +42,7 @@ tests/worker/worker.test.ts           46 offline tests (mocked upstreams)
 | `POST /routes/compare` | OTP `plan` + Mapbox Directions | Runs modes in parallel. Errors are reported per mode; see "Route rules". |
 | `POST /routes/predict` | Mapbox `driving-traffic` + `depart_at` | Car only. A past slot or a slot that fails becomes `null`. Walk and bike get `basis:'none'` with no upstream call. |
 | `GET /transit/catalog` | GTFS artifact | 187 stops, 16 ordered patterns with line colours, `transfers: []`. Includes provenance and validity dates. |
-| `GET /transit/departures` | Rail: artifact. Bus: OTP `stoptimesForPatterns` | Rail rows are **frequency windows only**. Bus rows are `scheduled`. |
+| `GET /transit/departures` | Rail: artifact. Bus: OTP `stoptimesForPatterns` | Rail rows are **frequency windows only**, and this includes OTP's rail feed id `prasarana-rapid-rail-kl`. Bus rows are `scheduled`. If OTP returns no stoptimes, the response is `DEPARTURES_UNAVAILABLE` rather than an empty board; see below. |
 | `GET /transit/trip` | OTP `trip.stoptimesForDate` | |
 | `GET /weather` | Open-Meteo hourly | Nearest hour. WMO code → `conditionCode`. Beyond about 15 days → `outsideHorizon`. |
 | `POST /import/interpret` | W&B vision (DeepSeek V4.1 Flash) | One page. Magic bytes must match the declared MIME type. Strict schema plus `validateCandidateRefs`. |
@@ -187,17 +187,29 @@ Each run covers:
 
 **5/5 runs passed 8/8 steps, with 0 console errors and 0 secrets in any request or response.** Light and dark live-map screenshots were checked by eye.
 
-### Not verified live: OTP
+### Production verification (after deploy, 2026-12-06)
 
-The development network does TLS interception on the OTP host only. Its certificate is issued by a corporate firewall CA, so `UnknownIssuer` is returned. TLS verification was **not** disabled. Because of this, OTP transit planning, bus boards and trip detail were verified only against mocked responses shaped by the official schema (unit tests). From this network, the transit chip shows "Transit data is unavailable". Do this check right after deploy, or from another network:
-```bash
-curl -s -X POST https://<host>/api/v1/routes/compare -H 'content-type: application/json' \
-  -d '{"origin":{"lat":3.1341,"lon":101.6865},"destination":{"lat":3.1579,"lon":101.7123},"timeMode":"now","at":"<now ISO>","timezone":"Asia/Kuala_Lumpur","modes":["transit"]}'
-```
+The development network does TLS interception on the OTP host only (a corporate firewall CA, so `UnknownIssuer`), and TLS verification was **not** disabled. OTP was therefore verified for the first time from the deployed Worker, which reaches OTP from Cloudflare.
+
+- **OTP planning works live.**
+  - KL Sentral → Suria KLCC returned walk → wait → rail (KJ, frequency-based) → walk, about 46–49 min.
+  - Mentari → Bangsar returned BRT/bus legs.
+  - These sit alongside live walk (85 min), bike (35 min) and car (16 min) routes.
+- **Feed ids:**
+  - OTP loads the feeds as `prasarana-rapid-rail-kl` and `prasarana-rapid-bus-kl`. Rail legs therefore carry the `prasarana-rapid-rail-kl` feed id.
+  - Rail stops under that id are now answered from the bundled frequency board, and the requested feed id is echoed back. For example, KJ21 Asia Jaya gives 4 rows in both directions.
+- **Known gap: OTP stop departures.**
+  - The production OTP returned **no stoptimes** at every stop tried, for any date (today, tomorrow and Tuesday). That includes BRT Mentari, where its own planner boards a bus a few minutes later.
+  - A whole-day `stoptimesForServiceDate` was tried as a fallback. It was empty too and timed out once (20 s), so it was rolled back.
+  - Because an empty list is not evidence of "no service", bus stop boards now return `DEPARTURES_UNAVAILABLE` (retryable). The UI shows "Departures are not available for this stop." instead of an empty board.
+  - The cause is on the OTP server side and is not diagnosable from this network. The OTP VPS is out of scope (AGENTS.md).
+- **Browser integration against production:** the 8-step script was run 5 times on https://mynext.lagisantai.my.id. All 5 runs passed 8/8 steps, with 0 console errors and 0 secrets in any request or response. Every API call returned 200.
+- `dist` (built in HTTP mode) was leak-scanned before each deploy: 0 hits.
+- A foreign `Origin` gets 403.
 
 ### Test commands
 
 ```bash
 NODE_OPTIONS=--max-old-space-size=1500 npm run typecheck && npm test && npm run build && npx playwright test
-# typecheck: 0 errors; vitest: 88 passed; playwright (fixture mode): 27 passed, 13 skipped
+# typecheck: 0 errors; vitest: 90 passed; playwright (fixture mode): 27 passed, 13 skipped
 ```

@@ -1,6 +1,6 @@
 # Implementation status — Session A (frontend, fixtures only)
 
-> **Session B update (2026-12-06):** the Worker backend now implements every `/api/v1` endpoint against the real providers: Mapbox, OTP, the rapid-rail-kl GTFS artifact, Open-Meteo and W&B vision/AI. It is tested locally and **not deployed**. The rows below describe the Session A fixture build. For the live behaviour, evidence and known gaps (OTP was not reachable from the dev network), see [BACKEND_HANDOFF.md](BACKEND_HANDOFF.md).
+> **Session B update (2026-12-06):** the Worker backend now implements every `/api/v1` endpoint against the real providers: Mapbox, OTP, the rapid-rail-kl GTFS artifact, Open-Meteo and W&B vision/AI. It is deployed (2026-12-06) and was verified locally and in production. The rows below describe the Session A fixture build. For the live behaviour, evidence and known gaps (OTP stop boards return no stoptimes live), see [BACKEND_HANDOFF.md](BACKEND_HANDOFF.md).
 
 Date: 2026-12-05 · Contract `v1` · Mode: `VITE_API_MODE=fixture` (no live provider, no AI model). The static frontend is deployed: see R22.
 

@@ -113,11 +113,14 @@ function instantAt(date: string, secs: number, tz: string): string {
   return new Date(base + (rem % 60) * 1000).toISOString();
 }
 
+/** OTP loads the same Prasarana rail feed under its own id (seen live: `prasarana-rapid-rail-kl`). */
+const RAIL_FEED_ALIASES = new Set([data.feedId, `prasarana-${data.feedId}`]);
+
 export function isRailStop(feedId: string, stopId: string) {
-  return feedId === data.feedId && stopById.has(stopId);
+  return RAIL_FEED_ALIASES.has(feedId) && stopById.has(stopId);
 }
 
-export function railDepartures(q: { stopId: string; serviceDate: string; after: string; direction?: string }, fetchedAt: string): DepartureBoard {
+export function railDepartures(q: { feedId?: string; stopId: string; serviceDate: string; after: string; direction?: string }, fetchedAt: string): DepartureBoard {
   const stop = stopById.get(q.stopId);
   if (!stop) throw fail('DEPARTURES_UNAVAILABLE', false, 404);
   if (isStale(q.serviceDate)) throw fail('STALE_DATA', false, 409);
@@ -142,7 +145,7 @@ export function railDepartures(q: { stopId: string; serviceDate: string; after: 
       if (Date.parse(endAt) <= afterMs) continue; // window already over
       rows.push({
         id: `${t.id}.${s}`.replace(/[^A-Za-z0-9_.:-]/g, '_').slice(0, 80),
-        feedId: data.feedId,
+        feedId: q.feedId ?? data.feedId,
         stopId: q.stopId,
         routeId: t.routeId,
         routeLabel: routeLabel(t.routeId),
@@ -160,7 +163,7 @@ export function railDepartures(q: { stopId: string; serviceDate: string; after: 
   }
   rows.sort((a, b) => (a.basis === 'frequency' && b.basis === 'frequency' ? Date.parse(a.serviceWindow!.startAt) - Date.parse(b.serviceWindow!.startAt) : 0));
   return {
-    stop: { feedId: data.feedId, stopId: q.stopId, name: stop.name, directions },
+    stop: { feedId: q.feedId ?? data.feedId, stopId: q.stopId, name: stop.name, directions },
     serviceDate: q.serviceDate,
     departures: rows.slice(0, 6),
     validThrough: data.validThrough,

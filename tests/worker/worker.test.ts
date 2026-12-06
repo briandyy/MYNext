@@ -364,6 +364,24 @@ describe('routes + transit: OTP 2.10 adapter (mocked GraphQL)', () => {
     expect(board.departures[0]!.direction).toBe('Towards KL Sentral');
   });
 
+  it('OTP returning no stoptimes (seen live) is reported as unavailable, not as an empty board', async () => {
+    const route = { gtfsId: 'prasarana-rapid-bus-kl:BRT', shortName: 'SUNWAY LINE', longName: 'BRT USJ 7 - BRT Setia Jaya', color: null, mode: 'BUS' };
+    handler = () => json({ data: { stop: { gtfsId: 'prasarana-rapid-bus-kl:1005839', name: 'STESEN BRT MENTARI', stoptimesForPatterns: [{ pattern: { headsign: 'BRT Setia Jaya', route }, stoptimes: [] }] } } });
+    const r = await call('/transit/departures', { query: { feedId: 'prasarana-rapid-bus-kl', stopId: '1005839', serviceDate: '2026-12-07', after: '2026-12-07T00:30:00Z' } });
+    expect(r.status).toBe(502);
+    expect(r.body.error).toMatchObject({ code: 'DEPARTURES_UNAVAILABLE', retryable: true });
+  });
+
+  it('OTP rail feed id (prasarana-rapid-rail-kl) is served from the bundled frequency board, echoing the feed id', async () => {
+    handler = () => { throw new Error('OTP must not be called for rail stops'); };
+    const r = await call('/transit/departures', { query: { feedId: 'prasarana-rapid-rail-kl', stopId: 'KJ21', serviceDate: '2026-12-07', after: '2026-12-07T01:00:00Z' } });
+    expect(r.status).toBe(200);
+    const board = r.body.data as { stop: { feedId: string }; departures: { basis: string; feedId: string }[] };
+    expect(board.stop.feedId).toBe('prasarana-rapid-rail-kl');
+    expect(board.departures.length).toBeGreaterThan(0);
+    expect(board.departures.every((d) => d.basis === 'frequency' && d.feedId === 'prasarana-rapid-rail-kl')).toBe(true);
+  });
+
   it('trip detail via stoptimesForDate', async () => {
     const day = Math.floor(Date.parse('2026-12-07T00:00:00+08:00') / 1000);
     handler = (_u, init) => {
