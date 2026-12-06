@@ -132,4 +132,16 @@ export const AiPlanRequest = z.strictObject({
 });
 export type AiPlanRequest = z.infer<typeof AiPlanRequest>;
 
+/**
+ * Short title for a saved assistant conversation, generated once from the first message (chat history is
+ * local-only; the server keeps nothing). The text is the user's own first message, bounded.
+ */
+export const AiTitleRequest = z.strictObject({
+  text: z.string().trim().min(1).max(500),
+  locale: z.string().max(20),
+});
+export type AiTitleRequest = z.infer<typeof AiTitleRequest>;
+export const AiTitle = z.strictObject({ title: z.string().trim().min(1).max(60) });
+export type AiTitle = z.infer<typeof AiTitle>;
+
 export { PlanProposal, Mode };

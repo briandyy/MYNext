@@ -53,6 +53,7 @@ The UI translates codes through `errors.<CODE>` in every locale pack. **Do not r
 | POST | `/api/v1/import/interpret` | `ImportVisionRequest` (below) | `ImportVisionResult` |
 | POST | `/api/v1/ai/command` | `AiCommandRequest` | `PlanProposal` |
 | POST | `/api/v1/ai/plan` | `AiPlanRequest` | `PlanProposal` |
+| POST | `/api/v1/ai/title` | `AiTitleRequest { text 1..500, locale }`: the first message of a locally saved conversation, sent once | `AiTitle { title 1..60 }`: a topic label only, never an answer or an action. Fixture mode uses the first words instead of a model. |
 
 GET parameters are sent as a query string. Object and array values are JSON-encoded, for example `bbox=[...]`.
 

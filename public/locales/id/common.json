@@ -90,6 +90,17 @@
     "tryExample": "Coba data contoh"
   },
   "assistant": {
+    "history": "Riwayat chat",
+    "newChat": "Chat baru",
+    "backToChat": "Kembali ke chat",
+    "historyNote": "Chat hanya disimpan di perangkat ini. File lampiran tidak pernah disimpan.",
+    "historyEmpty": "Belum ada chat yang tersimpan.",
+    "untitled": "Chat baru",
+    "renameChat": "Ganti nama chat",
+    "deleteChat": "Hapus chat",
+    "deleteChatConfirm": "Hapus “{{title}}”? Tindakan ini tidak bisa dibatalkan.",
+    "clearHistory": "Hapus semua chat",
+    "clearHistoryConfirm": "Hapus semua chat yang tersimpan di perangkat ini? Kalender dan tugasmu tidak berubah.",
     "open": "Tanya Tapir",
     "title": "Tapir",
     "subtitle": "Asisten perencanaan",

@@ -22,6 +22,7 @@ MS = {
  'next.noTasks': 'Tiada tugasan terbuka.', 'next.allTasks': 'Semua tugasan ({{count}})',
  'next.emptyTitle': 'Hari anda lapang', 'next.emptyText': 'Tambah perkara penting, bawa masuk jadual waktu, atau tanya Tapir.',
  'next.addEvent': 'Tambah acara', 'next.importSchedule': 'Import jadual', 'next.tryExample': 'Cuba data contoh',
+ "assistant.history": "Sejarah sembang", "assistant.newChat": "Sembang baharu", "assistant.backToChat": "Kembali ke sembang", "assistant.historyNote": "Sembang disimpan pada peranti ini sahaja. Fail yang dilampirkan tidak pernah disimpan.", "assistant.historyEmpty": "Belum ada sembang yang disimpan.", "assistant.untitled": "Sembang baharu", "assistant.renameChat": "Namakan semula sembang", "assistant.deleteChat": "Padam sembang", "assistant.deleteChatConfirm": "Padam “{{title}}”? Tindakan ini tidak boleh dibuat asal.", "assistant.clearHistory": "Padam semua sembang", "assistant.clearHistoryConfirm": "Padam semua sembang yang disimpan pada peranti ini? Kalendar dan tugasan anda tidak berubah.",
  'assistant.open': 'Tanya Tapir', 'assistant.title': 'Tapir', 'assistant.subtitle': 'Pembantu perancangan', 'assistant.welcome': 'Apa yang perlu diubah?',
  'assistant.demoNote': 'Pembantu demo: jawapan datang daripada logik contoh tempatan, bukan model AI sebenar. Tiada apa berubah sehingga anda menggunakannya.',
  'assistant.reviewNote': 'Tapir mencadangkan; anda menyemak. Tiada apa berubah sehingga anda menggunakannya.',

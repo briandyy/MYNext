@@ -1,11 +1,11 @@
 import { usePhone } from '@/app/useBreakpoint';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActionIcon, Button, Checkbox, Drawer, Group, Loader, Modal, Progress, Stack, Textarea, UnstyledButton } from '@mantine/core';
-import { ArrowUp, FileText, Image as ImageIcon, Paperclip, RotateCcw, Table, CalendarDays, X } from 'lucide-react';
+import { ActionIcon, Button, Checkbox, Drawer, Group, Loader, Modal, Progress, Stack, Textarea, TextInput, UnstyledButton } from '@mantine/core';
+import { ArrowLeft, ArrowUp, Check, FileText, History, Image as ImageIcon, Paperclip, Pencil, RotateCcw, SquarePen, Table, Trash2, CalendarDays, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { Action, ExtractedCandidate, ImportIntent, PlanProposal, ReviewedDocumentContext, Workspace, WorkspaceSnapshot } from '@shared/contracts';
+import type { Action, ExtractedCandidate, ImportIntent, ReviewedDocumentContext, Workspace, WorkspaceSnapshot } from '@shared/contracts';
 import { IMPORT_LIMITS } from '@shared/contracts';
-import { guardProposal, localDateOf, newId, parseCsv, parseIcs, eventsInRange } from '@shared/domain';
+import { formatClock, formatLocalDate, guardProposal, localDateOf, newId, parseCsv, parseIcs, eventsInRange, type FormatCtx } from '@shared/domain';
 import { useStore } from '@/app/store';
 import { useUi } from '@/app/ui';
 import { useRoute } from '@/app/router';
@@ -16,14 +16,8 @@ import { ProposalReview } from './ProposalReview';
 import { CandidateReview } from './CandidateReview';
 import { expandProposal } from './expand';
 import { closePdf, formatBytes, imageThumb, openPdf, pagePayload, pdfThumb, sniffKind, type PendingDoc } from './documents';
+import { loadChats, MAX_TITLE, placeholderTitle, saveChats, type Chat, type Msg } from './history';
 import classes from './Assistant.module.css';
-
-type Msg =
-  | { id: string; role: 'user'; text: string; files: { name: string; kind: PendingDoc['kind'] }[] }
-  | { id: string; role: 'assistant'; text?: string; proposal?: PlanProposal; applied?: boolean; clarification?: { question: string; options?: string[]; base: string } }
-  | { id: string; role: 'error'; text: string; retry?: () => void }
-  | { id: string; role: 'progress'; label: string; done: number; total: number; failed: number[]; cancel?: () => void }
-  | { id: string; role: 'candidates'; candidates: ExtractedCandidate[]; intent: ImportIntent; sourceKind: 'demoExtraction' | 'local' | 'live'; incomplete: boolean; docs: ReviewedDocumentContext['documents']; prompt: string; applied?: boolean };
 
 /** Minimized snapshot for the AI endpoint: no notes, no coordinates, bounded window (PRD §11). */
 function snapshot(ws: Workspace, nowMs: number): WorkspaceSnapshot {
@@ -65,6 +59,13 @@ export default function AssistantPanel() {
   const handled = useRef<number | null>(null);
   const fixture = api().mode === 'fixture';
 
+  // ---------- saved conversations (local only) ----------
+  const [chats, setChats] = useState<Chat[]>(() => loadChats());
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [view, setView] = useState<'chat' | 'history'>('chat');
+  const skipSave = useRef(false); // set when msgs are replaced by switching chats (not new activity)
+  const titleAsked = useRef(new Set<string>());
+
   const push = useCallback((m: Msg) => setMsgs((ms) => [...ms, m]), []);
   const patch = useCallback((id: string, p: Partial<Msg>) => setMsgs((ms) => ms.map((m) => (m.id === id ? ({ ...m, ...p } as Msg) : m))), []);
 
@@ -72,6 +73,79 @@ export default function AssistantPanel() {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
   }, [msgs]);
   useEffect(() => () => docs.forEach((d) => d.kind === 'pdf' && closePdf(d.id)), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Every change to the visible conversation is saved; the first user message creates the chat and asks once
+  // for a short AI title (the placeholder is the first words until then; a user rename always wins).
+  useEffect(() => {
+    if (skipSave.current) {
+      skipSave.current = false;
+      return;
+    }
+    const first = msgs.find((m): m is Extract<Msg, { role: 'user' }> => m.role === 'user');
+    if (!first) return;
+    const chatId = activeId ?? newId('chat');
+    if (!activeId) setActiveId(chatId);
+    const now = Date.now();
+    setChats((prev) => {
+      const exists = prev.some((c) => c.id === chatId);
+      const next = exists
+        ? prev.map((c) => (c.id === chatId ? { ...c, msgs, updatedAt: now } : c))
+        : [{ id: chatId, title: placeholderTitle(first.text, first.files) || t('assistant.untitled'), titleSource: 'auto' as const, createdAt: now, updatedAt: now, msgs }, ...prev];
+      return saveChats(next);
+    });
+    if (!titleAsked.current.has(chatId) && first.text.trim()) {
+      titleAsked.current.add(chatId);
+      void api()
+        .aiTitle({ text: first.text.slice(0, 500), locale: i18n.language })
+        .then((r) => {
+          if (!r.ok) return;
+          setChats((prev) => saveChats(prev.map((c) => (c.id === chatId && c.titleSource !== 'user' ? { ...c, title: r.data.title.slice(0, MAX_TITLE), titleSource: 'ai' as const } : c))));
+        })
+        .catch(() => undefined);
+    }
+  }, [msgs]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const newChat = useCallback(() => {
+    if (busy) return;
+    skipSave.current = true;
+    setMsgs([]);
+    setActiveId(null);
+    setView('chat');
+  }, [busy]);
+
+  const openChat = useCallback(
+    (c: Chat) => {
+      if (busy) return;
+      setView('chat');
+      if (c.id === activeId) return;
+      skipSave.current = true;
+      setMsgs([...c.msgs]);
+      setActiveId(c.id);
+    },
+    [busy, activeId],
+  );
+
+  const renameChat = (id: string, title: string) => {
+    const clean = title.replace(/\s+/g, ' ').trim().slice(0, MAX_TITLE);
+    if (!clean) return;
+    setChats((prev) => saveChats(prev.map((c) => (c.id === id ? { ...c, title: clean, titleSource: 'user' as const } : c))));
+  };
+
+  const deleteChat = (id: string) => {
+    setChats((prev) => saveChats(prev.filter((c) => c.id !== id)));
+    if (id === activeId) {
+      skipSave.current = true;
+      setMsgs([]);
+      setActiveId(null);
+    }
+  };
+
+  const clearChats = () => {
+    setChats(saveChats([]));
+    skipSave.current = true;
+    setMsgs([]);
+    setActiveId(null);
+  };
 
   // ---------- attachments ----------
   const addFiles = useCallback(
@@ -340,12 +414,22 @@ export default function AssistantPanel() {
             <strong>{t('assistant.title')}</strong>
             {fixture ? <SourceBadge kind="demoAssistant" /> : <span className={classes.fine}>{t('assistant.subtitle')}</span>}
           </div>
+          <ActionIcon size={40} aria-label={t('assistant.history')} title={t('assistant.history')} onClick={() => setView((v) => (v === 'history' ? 'chat' : 'history'))} disabled={busy} data-active={view === 'history' || undefined}>
+            <History size={19} />
+          </ActionIcon>
+          <ActionIcon size={40} aria-label={t('assistant.newChat')} title={t('assistant.newChat')} onClick={newChat} disabled={busy || (msgs.length === 0 && view === 'chat')}>
+            <SquarePen size={18} />
+          </ActionIcon>
           <ActionIcon size={40} aria-label={t('common.close')} onClick={ui.closeAssistant}>
             <X size={20} />
           </ActionIcon>
         </header>
 
-        <div className={classes.list} ref={listRef} aria-live="polite">
+        {view === 'history' && (
+          <HistoryList chats={chats} activeId={activeId} fmt={fmt} onBack={() => setView('chat')} onOpen={openChat} onRename={renameChat} onDelete={deleteChat} onClear={clearChats} />
+        )}
+
+        <div className={classes.list} ref={listRef} aria-live="polite" hidden={view === 'history'}>
           {msgs.length === 0 && (
             <div className={classes.welcome}>
               <Mascot state="rest" size={96} />
@@ -466,7 +550,7 @@ export default function AssistantPanel() {
           )}
         </div>
 
-        <div className={classes.composer}>
+        <div className={classes.composer} hidden={view === 'history'}>
           {docs.length > 0 && (
             <div className={classes.attachments}>
               {docs.map((d) => (
@@ -562,4 +646,122 @@ export default function AssistantPanel() {
 function FileIcon({ kind }: { kind: PendingDoc['kind'] }) {
   const I = kind === 'pdf' ? FileText : kind === 'image' ? ImageIcon : kind === 'ics' ? CalendarDays : Table;
   return <I size={14} aria-hidden />;
+}
+
+function HistoryList({
+  chats,
+  activeId,
+  fmt,
+  onBack,
+  onOpen,
+  onRename,
+  onDelete,
+  onClear,
+}: {
+  chats: Chat[];
+  activeId: string | null;
+  fmt: FormatCtx;
+  onBack: () => void;
+  onOpen: (c: Chat) => void;
+  onRename: (id: string, title: string) => void;
+  onDelete: (id: string) => void;
+  onClear: () => void;
+}) {
+  const { t } = useTranslation();
+  const [editing, setEditing] = useState<string | null>(null);
+  const [draft, setDraft] = useState('');
+  const [confirming, setConfirming] = useState<string | null>(null);
+  const [confirmAll, setConfirmAll] = useState(false);
+  const when = (ms: number) => `${formatLocalDate(localDateOf(ms, fmt.timezone), fmt.locale, { day: 'numeric', month: 'short' })} · ${formatClock(ms, fmt)}`;
+  const save = (id: string) => {
+    onRename(id, draft);
+    setEditing(null);
+  };
+
+  return (
+    <div className={classes.list} aria-label={t('assistant.history')}>
+      <div className={classes.historyHead}>
+        <Button variant="subtle" color="gray" size="compact-sm" leftSection={<ArrowLeft size={14} />} onClick={onBack}>
+          {t('assistant.backToChat')}
+        </Button>
+      </div>
+      <p className={classes.fine}>{t('assistant.historyNote')}</p>
+      {chats.length === 0 && <p className={classes.historyEmpty}>{t('assistant.historyEmpty')}</p>}
+      <ul className={classes.historyList}>
+        {chats.map((c) => (
+          <li key={c.id} className={classes.historyItem} data-active={c.id === activeId || undefined}>
+            {editing === c.id ? (
+              <form
+                className={classes.historyEdit}
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  save(c.id);
+                }}
+              >
+                <TextInput
+                  size="sm"
+                  value={draft}
+                  maxLength={MAX_TITLE}
+                  onChange={(e) => setDraft(e.currentTarget.value)}
+                  onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), setEditing(null))}
+                  aria-label={t('assistant.renameChat')}
+                  autoFocus
+                  className={classes.historyInput}
+                />
+                <ActionIcon size={34} type="submit" aria-label={t('common.save')} disabled={!draft.trim()}>
+                  <Check size={16} />
+                </ActionIcon>
+                <ActionIcon size={34} aria-label={t('common.cancel')} onClick={() => setEditing(null)}>
+                  <X size={16} />
+                </ActionIcon>
+              </form>
+            ) : confirming === c.id ? (
+              <div className={classes.historyConfirm} role="alert">
+                <span className={classes.historyConfirmText}>{t('assistant.deleteChatConfirm', { title: c.title })}</span>
+                <Group gap={6}>
+                  <Button size="compact-xs" variant="default" onClick={() => setConfirming(null)}>
+                    {t('common.cancel')}
+                  </Button>
+                  <Button size="compact-xs" color="red" onClick={() => (onDelete(c.id), setConfirming(null))}>
+                    {t('common.delete')}
+                  </Button>
+                </Group>
+              </div>
+            ) : (
+              <>
+                <UnstyledButton className={classes.historyMain} onClick={() => onOpen(c)} aria-current={c.id === activeId ? 'true' : undefined}>
+                  <span className={classes.historyTitle}>{c.title || t('assistant.untitled')}</span>
+                  <span className={classes.fine}>{when(c.updatedAt)}</span>
+                </UnstyledButton>
+                <ActionIcon size={34} aria-label={t('assistant.renameChat')} title={t('assistant.renameChat')} onClick={() => (setDraft(c.title), setEditing(c.id), setConfirming(null))}>
+                  <Pencil size={15} />
+                </ActionIcon>
+                <ActionIcon size={34} aria-label={t('assistant.deleteChat')} title={t('assistant.deleteChat')} onClick={() => (setConfirming(c.id), setEditing(null))}>
+                  <Trash2 size={15} />
+                </ActionIcon>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+      {chats.length > 0 &&
+        (confirmAll ? (
+          <div className={classes.historyConfirm} role="alert">
+            <span className={classes.historyConfirmText}>{t('assistant.clearHistoryConfirm')}</span>
+            <Group gap={6}>
+              <Button size="compact-xs" variant="default" onClick={() => setConfirmAll(false)}>
+                {t('common.cancel')}
+              </Button>
+              <Button size="compact-xs" color="red" onClick={() => (onClear(), setConfirmAll(false))}>
+                {t('assistant.clearHistory')}
+              </Button>
+            </Group>
+          </div>
+        ) : (
+          <Button variant="subtle" color="red" size="compact-sm" leftSection={<Trash2 size={14} />} onClick={() => setConfirmAll(true)} className={classes.historyClear}>
+            {t('assistant.clearHistory')}
+          </Button>
+        ))}
+    </div>
+  );
 }

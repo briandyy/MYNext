@@ -2,6 +2,8 @@ import type { z } from 'zod';
 import type {
   AiCommandRequest,
   AiPlanRequest,
+  AiTitle,
+  AiTitleRequest,
   ApiResponse,
   CatalogQuery,
   DepartureBoard,
@@ -42,6 +44,8 @@ export interface ApiClient {
   interpretImport(req: ImportVisionRequest, signal?: AbortSignal): Promise<ApiResponse<ImportVisionResult>>;
   aiCommand(req: AiCommandRequest, signal?: AbortSignal): Promise<ApiResponse<PlanProposal>>;
   aiPlan(req: AiPlanRequest, signal?: AbortSignal): Promise<ApiResponse<PlanProposal>>;
+  /** Short topic title for a locally saved conversation (sent once, from the first message). */
+  aiTitle(req: AiTitleRequest, signal?: AbortSignal): Promise<ApiResponse<AiTitle>>;
 }
 
 let client: ApiClient | null = null;

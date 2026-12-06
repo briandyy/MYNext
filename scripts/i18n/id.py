@@ -22,6 +22,7 @@ ID = {
  'next.noTasks': 'Tidak ada tugas terbuka.', 'next.allTasks': 'Semua tugas ({{count}})',
  'next.emptyTitle': 'Hari Anda masih kosong', 'next.emptyText': 'Tambahkan yang penting, masukkan jadwal kuliah, atau tanya Tapir.',
  'next.addEvent': 'Tambah acara', 'next.importSchedule': 'Impor jadwal', 'next.tryExample': 'Coba data contoh',
+ "assistant.history": "Riwayat chat", "assistant.newChat": "Chat baru", "assistant.backToChat": "Kembali ke chat", "assistant.historyNote": "Chat hanya disimpan di perangkat ini. File lampiran tidak pernah disimpan.", "assistant.historyEmpty": "Belum ada chat yang tersimpan.", "assistant.untitled": "Chat baru", "assistant.renameChat": "Ganti nama chat", "assistant.deleteChat": "Hapus chat", "assistant.deleteChatConfirm": "Hapus “{{title}}”? Tindakan ini tidak bisa dibatalkan.", "assistant.clearHistory": "Hapus semua chat", "assistant.clearHistoryConfirm": "Hapus semua chat yang tersimpan di perangkat ini? Kalender dan tugasmu tidak berubah.",
  'assistant.open': 'Tanya Tapir', 'assistant.title': 'Tapir', 'assistant.subtitle': 'Asisten perencanaan', 'assistant.welcome': 'Apa yang perlu diubah?',
  'assistant.demoNote': 'Asisten demo: jawaban berasal dari logika contoh lokal, bukan model AI sungguhan. Tidak ada yang berubah sampai Anda menerapkannya.',
  'assistant.reviewNote': 'Tapir memberi saran; Anda yang meninjau. Tidak ada yang berubah sampai Anda menerapkannya.',

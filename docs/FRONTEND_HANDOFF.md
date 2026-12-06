@@ -31,7 +31,7 @@ src/features/
   plan/           PlanView (FullCalendar), EventEditor, TaskEditor, TaskDrawer, PlanOptions, ScopeChooser (formParts)
   explore/        ExploreView, DemoMap (SVG, fixture), MapboxMap (lazy, http mode + token only), RouteDetail,
                   StationPanel, ManualJourneyForm
-  assistant/      AssistantPanel (chat + attachments), documents (sniff, PDF.js render, downscale),
+  assistant/      AssistantPanel (chat + attachments + saved-chat history: history.ts, local key `mynext.chats.v1`, ≤30 chats × 100 messages, no attachments, titles from POST /ai/title), documents (sniff, PDF.js render, downscale),
                   ProposalReview, CandidateReview, expand (REPLAN → scheduler preview)
   settings/       SettingsDialog — appearance, language, planning hours, advanced, backup/restore/delete
 src/data/         api.ts (ApiClient + selection), fixtureApi.ts, httpApi.ts, storage.ts, fixtures/*

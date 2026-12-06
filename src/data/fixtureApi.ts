@@ -18,6 +18,8 @@ import {
   type ErrorCode,
   AiCommandRequest,
   AiPlanRequest,
+  AiTitle,
+  AiTitleRequest,
   validateCandidateRefs,
 } from '@shared/contracts';
 import { localDateOf } from '@shared/domain';
@@ -185,6 +187,15 @@ export class FixtureApi implements ApiClient {
     const v = AiPlanRequest.safeParse(req);
     if (!v.success) return this.err<z.infer<typeof PlanProposal>>('INVALID_REQUEST', false);
     return this.aiCommand({ revision: v.data.revision, context: v.data.context, command: `plan ${v.data.goal}`, now: v.data.now, locale: v.data.locale, timezone: v.data.timezone, strategy: v.data.strategy }, signal);
+  }
+
+  /** Demo mode never calls a model: the title is just the first words of the message. */
+  async aiTitle(req: z.infer<typeof AiTitleRequest>, signal?: AbortSignal) {
+    const v = AiTitleRequest.safeParse(req);
+    if (!v.success) return this.err<z.infer<typeof AiTitle>>('INVALID_REQUEST', false);
+    const words = v.data.text.replace(/\s+/g, ' ').trim();
+    const title = words.length > 40 ? `${words.slice(0, 39).trimEnd()}…` : words;
+    return this.ok(AiTitle, { title }, signal, 0);
   }
 }
 

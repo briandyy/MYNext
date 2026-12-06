@@ -443,3 +443,98 @@
     grid-column: 1 / -1;
   }
 }
+
+/* ---------- saved conversations ---------- */
+.historyHead {
+  display: flex;
+  align-items: center;
+  margin: -4px 0 -4px -8px;
+}
+.historyEmpty {
+  margin: 24px 0;
+  text-align: center;
+  color: var(--mn-text-muted);
+  font-size: var(--mn-fs-sm);
+}
+.historyList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.historyItem {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 2px 4px 2px 0;
+  border-radius: var(--mn-radius-sm);
+  border: 1px solid transparent;
+}
+.historyItem:hover {
+  background: var(--mn-surface-2);
+}
+.historyItem[data-active] {
+  background: var(--mn-accent-soft);
+  border-color: var(--mn-border);
+}
+.historyMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: var(--mn-radius-sm);
+}
+.historyMain:focus-visible {
+  outline: 2px solid var(--mn-focus);
+  outline-offset: -2px;
+}
+.historyTitle {
+  font-size: var(--mn-fs-sm);
+  font-weight: 600;
+  color: var(--mn-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.historyEdit {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0 6px 6px;
+}
+.historyInput {
+  flex: 1;
+  min-width: 0;
+}
+.historyConfirm {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--mn-radius-sm);
+  background: var(--mn-danger-soft);
+  font-size: var(--mn-fs-sm);
+}
+.historyConfirmText {
+  flex: 1;
+  min-width: 160px;
+  overflow-wrap: anywhere;
+}
+/* the chat list/composer stay mounted (scroll + draft kept) but must not show behind the history list */
+.list[hidden],
+.composer[hidden] {
+  display: none;
+}
+.historyClear {
+  align-self: center;
+  margin-top: 4px;
+}

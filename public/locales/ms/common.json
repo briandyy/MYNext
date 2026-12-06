@@ -90,6 +90,17 @@
     "tryExample": "Cuba data contoh"
   },
   "assistant": {
+    "history": "Sejarah sembang",
+    "newChat": "Sembang baharu",
+    "backToChat": "Kembali ke sembang",
+    "historyNote": "Sembang disimpan pada peranti ini sahaja. Fail yang dilampirkan tidak pernah disimpan.",
+    "historyEmpty": "Belum ada sembang yang disimpan.",
+    "untitled": "Sembang baharu",
+    "renameChat": "Namakan semula sembang",
+    "deleteChat": "Padam sembang",
+    "deleteChatConfirm": "Padam “{{title}}”? Tindakan ini tidak boleh dibuat asal.",
+    "clearHistory": "Padam semua sembang",
+    "clearHistoryConfirm": "Padam semua sembang yang disimpan pada peranti ini? Kalendar dan tugasan anda tidak berubah.",
     "open": "Tanya Tapir",
     "title": "Tapir",
     "subtitle": "Pembantu perancangan",

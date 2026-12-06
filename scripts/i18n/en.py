@@ -32,6 +32,7 @@ EN = {
  'next.emptyTitle': 'Your day is clear', 'next.emptyText': 'Add what matters, bring in a timetable, or ask Tapir.',
  'next.addEvent': 'Add an event', 'next.importSchedule': 'Import a schedule', 'next.tryExample': 'Try example data',
  # assistant
+ "assistant.history": "Chat history", "assistant.newChat": "New chat", "assistant.backToChat": "Back to chat", "assistant.historyNote": "Chats are saved only on this device. Attached files are never saved.", "assistant.historyEmpty": "No saved chats yet.", "assistant.untitled": "New chat", "assistant.renameChat": "Rename chat", "assistant.deleteChat": "Delete chat", "assistant.deleteChatConfirm": "Delete “{{title}}”? This can't be undone.", "assistant.clearHistory": "Delete all chats", "assistant.clearHistoryConfirm": "Delete every saved chat on this device? Your calendar and tasks stay as they are.",
  'assistant.open': 'Ask Tapir', 'assistant.title': 'Tapir', 'assistant.subtitle': 'Planning assistant',
  'assistant.welcome': 'What should change?',
  'assistant.demoNote': 'Demo assistant: replies come from local sample logic, not a live AI model. Nothing changes until you apply it.',

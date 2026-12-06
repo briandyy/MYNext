@@ -90,6 +90,17 @@
     "tryExample": "试用示例数据"
   },
   "assistant": {
+    "history": "聊天记录",
+    "newChat": "新聊天",
+    "backToChat": "返回聊天",
+    "historyNote": "聊天记录只保存在这台设备上。附件从不保存。",
+    "historyEmpty": "还没有保存的聊天。",
+    "untitled": "新聊天",
+    "renameChat": "重命名聊天",
+    "deleteChat": "删除聊天",
+    "deleteChatConfirm": "删除“{{title}}”？此操作无法撤销。",
+    "clearHistory": "删除所有聊天",
+    "clearHistoryConfirm": "删除这台设备上保存的所有聊天？你的日历和任务不会改变。",
     "open": "问貘",
     "title": "貘",
     "subtitle": "规划助手",

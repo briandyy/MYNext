@@ -3,6 +3,8 @@ import { z } from 'zod';
 import {
   AiCommandRequest,
   AiPlanRequest,
+  AiTitle,
+  AiTitleRequest,
   CatalogQuery,
   CONTRACT_VERSION,
   DepartureBoard,
@@ -36,6 +38,7 @@ import { isRailStop, RAIL_FEED, railCatalog, railDepartures } from './providers/
 import { weatherAt } from './providers/weather';
 import { interpretPage } from './ai/vision';
 import { aiCommand, planAsCommand } from './ai/command';
+import { aiTitle } from './ai/title';
 
 type Vars = { requestId: string; started: number };
 type C = Context<{ Bindings: Env; Variables: Vars }>;
@@ -315,6 +318,19 @@ async function runAi(c: C, req: AiCommandRequest) {
 
 app.post('/ai/command', async (c) => runAi(c, parse(AiCommandRequest, await readBody(c))));
 app.post('/ai/plan', async (c) => runAi(c, planAsCommand(parse(AiPlanRequest, await readBody(c)))));
+
+app.post('/ai/title', async (c) => {
+  const k = cfg(c.env);
+  const req = parse(AiTitleRequest, await readBody(c));
+  const apiKey = requireKey(c.env.WANDB_API_KEY, 'AI_UNAVAILABLE');
+  const ip = c.req.header('cf-connecting-ip') ?? 'local';
+  const wait = limitFor(aiIpLimiters, ip, 20).take();
+  if (wait !== null) throw fail('RATE_LIMITED', true, 429, { retryAfterSeconds: wait });
+  aiBudget ??= new DailyBudget(() => k.aiPerDay);
+  if (!aiBudget.take(1)) throw fail('BUDGET_EXHAUSTED', false, 429);
+  const title = await aiTitle({ base: k.wandbBase, model: k.wandbModel, apiKey, project: c.env.WANDB_PROJECT, timeoutMs: 15000 }, req);
+  return ok(c, AiTitle, title, 'wandb');
+});
 
 export { app };
 

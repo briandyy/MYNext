@@ -48,6 +48,7 @@ tests/worker/worker.test.ts           46 offline tests (mocked upstreams)
 | `POST /import/interpret` | W&B vision (DeepSeek V4.1 Flash) | One page. Magic bytes must match the declared MIME type. Strict schema plus `validateCandidateRefs`. |
 | `POST /ai/command` | W&B chat | Handles, local time → server conversion → `guardProposal`. |
 | `POST /ai/plan` | W&B chat | Same pipeline, phrased as a planning goal. |
+| `POST /ai/title` | W&B chat (≤120 tokens) | A 2–6 word topic title for a locally saved chat. It is called once, with the first message only, and shares the AI rate limit and daily budget. Its output is cleaned (no quotes or trailing punctuation, ≤60 chars), and the message is the fallback. The server stores nothing. |
 
 ## Rules the code enforces (PRD mapping)
 

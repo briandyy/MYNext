@@ -678,3 +678,37 @@ describe('geo helpers', () => {
     expect(capped.at(-1)).toEqual([11999, 11999]);
   });
 });
+
+describe('POST /ai/title (chat history label)', () => {
+  it('returns a cleaned short title and keeps the message as untrusted data', async () => {
+    handler = (u, init) => {
+      expect(u.href).toBe('https://api.inference.wandb.ai/v1/chat/completions');
+      const b = JSON.parse(String(init.body));
+      expect(b.max_tokens).toBe(120);
+      expect(b.messages[0].content).toContain('untrusted');
+      expect(b.messages[1].content).toContain('pindahkan gym ke besok');
+      return chat({ title: '  "Pindahkan gym ke besok."  ' });
+    };
+    const r = await post('/ai/title', { text: 'tolong pindahkan gym ke besok pagi', locale: 'id' });
+    expect(r.status).toBe(200);
+    expect(r.body.data).toEqual({ title: 'Pindahkan gym ke besok' });
+  });
+
+  it('caps long titles and falls back to the message when the model returns nothing usable', async () => {
+    handler = () => chat({ title: 'x'.repeat(200) });
+    let r = await post('/ai/title', { text: 'plan my week', locale: 'en' });
+    expect((r.body.data as { title: string }).title.length).toBeLessThanOrEqual(60);
+    handler = () => chat({ nope: 1 });
+    r = await post('/ai/title', { text: 'plan my week', locale: 'en' });
+    expect(r.body.data).toEqual({ title: 'plan my week' });
+  });
+
+  it('rejects empty or oversized text and reports provider failures with the AI code', async () => {
+    expect((await post('/ai/title', { text: '   ', locale: 'en' })).status).toBe(400);
+    expect((await post('/ai/title', { text: 'a'.repeat(501), locale: 'en' })).status).toBe(400);
+    expect((await post('/ai/title', { text: 'hi', locale: 'en', extra: 1 })).status).toBe(400);
+    handler = () => new Response('down', { status: 503 });
+    const r = await post('/ai/title', { text: 'hi', locale: 'en' });
+    expect(r.body.error).toMatchObject({ code: 'AI_UNAVAILABLE', retryable: true });
+  });
+});

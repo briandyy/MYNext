@@ -94,6 +94,17 @@
     "tryExample": "Try example data"
   },
   "assistant": {
+    "history": "Chat history",
+    "newChat": "New chat",
+    "backToChat": "Back to chat",
+    "historyNote": "Chats are saved only on this device. Attached files are never saved.",
+    "historyEmpty": "No saved chats yet.",
+    "untitled": "New chat",
+    "renameChat": "Rename chat",
+    "deleteChat": "Delete chat",
+    "deleteChatConfirm": "Delete “{{title}}”? This can't be undone.",
+    "clearHistory": "Delete all chats",
+    "clearHistoryConfirm": "Delete every saved chat on this device? Your calendar and tasks stay as they are.",
     "open": "Ask Tapir",
     "title": "Tapir",
     "subtitle": "Planning assistant",

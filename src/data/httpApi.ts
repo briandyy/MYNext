@@ -17,6 +17,8 @@ import {
   WeatherResult,
   AiCommandRequest,
   AiPlanRequest,
+  AiTitle,
+  AiTitleRequest,
   type ApiResponse,
 } from '@shared/contracts';
 import type { ApiClient } from './api';
@@ -123,5 +125,10 @@ export class HttpApi implements ApiClient {
     const v = AiPlanRequest.safeParse(req);
     if (!v.success) return Promise.resolve(clientError<z.infer<typeof PlanProposal>>('INVALID_REQUEST', false));
     return this.call('POST', '/ai/plan', PlanProposal, v.data, signal);
+  }
+  aiTitle(req: z.infer<typeof AiTitleRequest>, signal?: AbortSignal) {
+    const v = AiTitleRequest.safeParse(req);
+    if (!v.success) return Promise.resolve(clientError<z.infer<typeof AiTitle>>('INVALID_REQUEST', false));
+    return this.call('POST', '/ai/title', AiTitle, v.data, signal);
   }
 }

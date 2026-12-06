@@ -22,6 +22,7 @@ ZH = {
  'next.noTasks': '没有未完成的任务。', 'next.allTasks': '全部任务（{{count}}）',
  'next.emptyTitle': '今天还很空', 'next.emptyText': '添加重要的事、导入课表，或问问貘。',
  'next.addEvent': '添加日程', 'next.importSchedule': '导入日程', 'next.tryExample': '试用示例数据',
+ "assistant.history": "聊天记录", "assistant.newChat": "新聊天", "assistant.backToChat": "返回聊天", "assistant.historyNote": "聊天记录只保存在这台设备上。附件从不保存。", "assistant.historyEmpty": "还没有保存的聊天。", "assistant.untitled": "新聊天", "assistant.renameChat": "重命名聊天", "assistant.deleteChat": "删除聊天", "assistant.deleteChatConfirm": "删除“{{title}}”？此操作无法撤销。", "assistant.clearHistory": "删除所有聊天", "assistant.clearHistoryConfirm": "删除这台设备上保存的所有聊天？你的日历和任务不会改变。",
  'assistant.open': '问貘', 'assistant.title': '貘', 'assistant.subtitle': '规划助手', 'assistant.welcome': '需要调整什么？',
  'assistant.demoNote': '演示助手：回复来自本地示例逻辑，不是真实的 AI 模型。在你确认应用之前不会有任何改动。',
  'assistant.reviewNote': '貘提出建议，由你审核。在你确认应用之前不会有任何改动。',
