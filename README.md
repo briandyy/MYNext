@@ -16,8 +16,9 @@ An AI planner and mobility companion for people in the Klang Valley. Tell it wha
 
 ## Demo video
 
+https://github.com/user-attachments/assets/6542f2a5-6668-4adf-8913-908b911c86e0
 
-https://github.com/user-attachments/assets/d01723dd-f7de-4c2e-9a2f-2725e55570fc
+
 
 Recorded on the live site (6 Dec 2026) with real providers: the AI answers, routes, map and station board in the video are live responses, not mock-ups. The timetable PDF is a synthetic test file.
 
