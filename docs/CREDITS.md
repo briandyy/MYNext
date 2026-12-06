@@ -16,7 +16,9 @@ The derived crops below were produced with a local Pillow script in Session A. O
 | `src/assets/mascot/tapir-hello-avatar.webp` | reference 3 | crop, 192×192 |
 | `public/favicon.png` | reference 3, head | crop, 64×64 PNG |
 
-**Rights:** the owner states the tapir is original to the project. No trademark or ownership clearance has been performed (PRD §17). The interactive Hi3D tapir (R29) is not implemented, and no Hi3D asset is included.
+**Rights:** the owner states the tapir is original to the project. No trademark or ownership clearance has been performed (PRD §17).
+
+**How it was made:** the tapir mascot images were created by the team with **Hi3D** (AI 3D generation) and supplied as reference renders. The files above are crops and cut-outs of those renders. No interactive 3D model is embedded in the app.
 
 ## Icons and fonts
 - **Icons:** [Lucide](https://lucide.dev/) via `lucide-react` (ISC licence).
@@ -56,7 +58,15 @@ Exact versions are in `package.json` and `package-lock.json`.
 **Demo fixtures** (`src/data/fixtures/*`) are **synthetic**. Stop names refer to real Klang Valley places for realism, but coordinates are approximate, and lines, departures and weather values are invented. Fixture mode labels them "Demo data" / "Demo map". The supplied *Klang Valley Integrated Transit Map* PDF was **not** used and is not redistributed. Test files in `tests/e2e/files/` contain only synthetic content.
 
 ## AI tools used to build this project
-In line with the hackathon's disclosure rule, MYNext was developed with help from **Claude Code (Anthropic)**, an AI coding agent. Commits it co-authored carry a `Co-Authored-By: Claude` trailer. The rules it worked under are in [`AGENTS.md`](../AGENTS.md). Product decisions, the mascot and testing direction came from the project owner.
+In line with the hackathon's disclosure rule:
+
+| Tool | Used for |
+|---|---|
+| **Claude Code** (Anthropic) | AI coding agent: code, tests, documentation, the demo video script and the cover image. Commits it co-authored carry a `Co-Authored-By: Claude` trailer. The rules it worked under are in [`AGENTS.md`](../AGENTS.md). |
+| **Hi3D** | Generating the Tapir mascot renders (see *Mascot* above). |
+| **W&B Inference** (`deepseek-ai/DeepSeek-V4.1-Flash-1017`) | The AI features *inside* the product: commands, timetable vision and chat titles. Not used to write the code. |
+
+Product decisions, the mascot concept and testing direction came from the team. The demo video (`public/demo/mynext-demo.mp4`) is a scripted Playwright recording of the live site, with captions added during recording.
 
 ## Reference products
 Reference products (Structured, Sunsama, Citymapper, Transit) informed interaction ideas only; see `docs/DESIGN.md` §2. No code, assets, screenshots or paid components were copied.

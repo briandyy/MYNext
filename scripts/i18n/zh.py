@@ -166,6 +166,7 @@ ZH = {
  'explore.demoMap': '演示地图 · 合成站点，并非真实覆盖范围', 'explore.mapAria': '演示交通地图', 'explore.liveMapAria': '显示路线和轨道车站的地图', 'explore.stationHint': '点按车站查看发车信息',
  'leg.walk': '步行至{{to}}（{{distance}} 米）', 'leg.wait': '在{{at}}等候', 'leg.transfer': '在{{at}}换乘', 'leg.ride': '乘{{route}}至{{to}} · {{count}} 站',
  'leg.car': '驾车至{{to}}', 'leg.bike': '骑行至{{to}}', 'leg.bus': '乘公交至{{to}}', 'leg.rail': '乘列车至{{to}}',
+ "routeWarning.LONG_WALK": "这条路线的步行距离超过你设定的上限。", "routeWarning.STALE_DATA": "时刻数据可能已过时。",
  'routeWarning.FREQUENCY_BASED_TIMES': '列车时间基于一般班次间隔，而非精确时刻表。',
  'routeWarning.HISTORICAL_TRAFFIC_ESTIMATE': '驾车时间基于一般路况，而非实时路况。',
  'weather.clear': '晴', 'weather.cloudy': '多云', 'weather.rain': '雨', 'weather.storm': '雷暴', 'weather.fog': '雾霾', 'weather.unknown': '天气未知',

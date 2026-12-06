@@ -166,6 +166,7 @@ ID = {
  'explore.demoMap': 'Peta demo · halte sintetis, bukan cakupan sebenarnya', 'explore.mapAria': 'Peta transit demo', 'explore.liveMapAria': 'Peta dengan rute Anda dan stasiun kereta', 'explore.stationHint': 'Ketuk stasiun untuk melihat keberangkatan',
  'leg.walk': 'Jalan ke {{to}} ({{distance}} m)', 'leg.wait': 'Tunggu di {{at}}', 'leg.transfer': 'Pindah di {{at}}', 'leg.ride': '{{route}} ke {{to}} · {{count}} halte',
  'leg.car': 'Menyetir ke {{to}}', 'leg.bike': 'Bersepeda ke {{to}}', 'leg.bus': 'Bus ke {{to}}', 'leg.rail': 'Kereta ke {{to}}',
+ "routeWarning.LONG_WALK": "Rute ini butuh jalan kaki lebih jauh dari batas pilihanmu.", "routeWarning.STALE_DATA": "Data jadwal mungkin sudah usang.",
  'routeWarning.FREQUENCY_BASED_TIMES': 'Waktu kereta berdasarkan frekuensi umum, bukan jadwal pasti.',
  'routeWarning.HISTORICAL_TRAFFIC_ESTIMATE': 'Waktu berkendara memakai lalu lintas umum, bukan lalu lintas langsung.',
  'weather.clear': 'Cerah', 'weather.cloudy': 'Berawan', 'weather.rain': 'Hujan', 'weather.storm': 'Badai petir', 'weather.fog': 'Berkabut', 'weather.unknown': 'Cuaca tidak diketahui',

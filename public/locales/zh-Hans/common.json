@@ -559,6 +559,8 @@
     "rail": "乘列车至{{to}}"
   },
   "routeWarning": {
+    "LONG_WALK": "这条路线的步行距离超过你设定的上限。",
+    "STALE_DATA": "时刻数据可能已过时。",
     "FREQUENCY_BASED_TIMES": "列车时间基于一般班次间隔，而非精确时刻表。",
     "HISTORICAL_TRAFFIC_ESTIMATE": "驾车时间基于一般路况，而非实时路况。"
   },

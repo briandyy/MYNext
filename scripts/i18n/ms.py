@@ -166,6 +166,7 @@ MS = {
  'explore.demoMap': 'Peta demo · hentian sintetik, bukan liputan sebenar', 'explore.mapAria': 'Peta transit demo', 'explore.liveMapAria': 'Peta dengan laluan anda dan stesen rel', 'explore.stationHint': 'Ketik stesen untuk melihat perlepasan',
  'leg.walk': 'Jalan kaki ke {{to}} ({{distance}} m)', 'leg.wait': 'Tunggu di {{at}}', 'leg.transfer': 'Tukar di {{at}}', 'leg.ride': '{{route}} ke {{to}} · {{count}} hentian',
  'leg.car': 'Memandu ke {{to}}', 'leg.bike': 'Berbasikal ke {{to}}', 'leg.bus': 'Bas ke {{to}}', 'leg.rail': 'Kereta api ke {{to}}',
+ "routeWarning.LONG_WALK": "Laluan ini memerlukan lebih banyak berjalan kaki daripada had pilihan anda.", "routeWarning.STALE_DATA": "Data jadual mungkin sudah lapuk.",
  'routeWarning.FREQUENCY_BASED_TIMES': 'Masa kereta api berdasarkan kekerapan biasa, bukan jadual tepat.',
  'routeWarning.HISTORICAL_TRAFFIC_ESTIMATE': 'Masa memandu menggunakan trafik biasa, bukan trafik langsung.',
  'weather.clear': 'Cerah', 'weather.cloudy': 'Berawan', 'weather.rain': 'Hujan', 'weather.storm': 'Ribut petir', 'weather.fog': 'Jerebu', 'weather.unknown': 'Cuaca tidak diketahui',

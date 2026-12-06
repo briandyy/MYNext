@@ -578,6 +578,8 @@
     "rail": "Train to {{to}}"
   },
   "routeWarning": {
+    "LONG_WALK": "This route needs more walking than your preferred maximum.",
+    "STALE_DATA": "Schedule data may be out of date.",
     "FREQUENCY_BASED_TIMES": "Train times are based on typical frequency, not an exact timetable.",
     "HISTORICAL_TRAFFIC_ESTIMATE": "Driving time uses typical traffic, not live traffic."
   },

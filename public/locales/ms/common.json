@@ -559,6 +559,8 @@
     "rail": "Kereta api ke {{to}}"
   },
   "routeWarning": {
+    "LONG_WALK": "Laluan ini memerlukan lebih banyak berjalan kaki daripada had pilihan anda.",
+    "STALE_DATA": "Data jadual mungkin sudah lapuk.",
     "FREQUENCY_BASED_TIMES": "Masa kereta api berdasarkan kekerapan biasa, bukan jadual tepat.",
     "HISTORICAL_TRAFFIC_ESTIMATE": "Masa memandu menggunakan trafik biasa, bukan trafik langsung."
   },

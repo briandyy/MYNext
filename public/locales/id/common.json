@@ -559,6 +559,8 @@
     "rail": "Kereta ke {{to}}"
   },
   "routeWarning": {
+    "LONG_WALK": "Rute ini butuh jalan kaki lebih jauh dari batas pilihanmu.",
+    "STALE_DATA": "Data jadwal mungkin sudah usang.",
     "FREQUENCY_BASED_TIMES": "Waktu kereta berdasarkan frekuensi umum, bukan jadwal pasti.",
     "HISTORICAL_TRAFFIC_ESTIMATE": "Waktu berkendara memakai lalu lintas umum, bukan lalu lintas langsung."
   },

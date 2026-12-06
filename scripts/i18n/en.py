@@ -211,6 +211,7 @@ EN = {
  'leg.walk': 'Walk to {{to}} ({{distance}} m)', 'leg.wait': 'Wait at {{at}}', 'leg.transfer': 'Change at {{at}}',
  'leg.ride_one': '{{route}} to {{to}} · {{count}} stop', 'leg.ride_other': '{{route}} to {{to}} · {{count}} stops',
  'leg.car': 'Drive to {{to}}', 'leg.bike': 'Cycle to {{to}}', 'leg.bus': 'Bus to {{to}}', 'leg.rail': 'Train to {{to}}',
+ "routeWarning.LONG_WALK": "This route needs more walking than your preferred maximum.", "routeWarning.STALE_DATA": "Schedule data may be out of date.",
  'routeWarning.FREQUENCY_BASED_TIMES': 'Train times are based on typical frequency, not an exact timetable.',
  'routeWarning.HISTORICAL_TRAFFIC_ESTIMATE': 'Driving time uses typical traffic, not live traffic.',
  'weather.clear': 'Clear', 'weather.cloudy': 'Cloudy', 'weather.rain': 'Rain', 'weather.storm': 'Thunderstorm', 'weather.fog': 'Haze',
