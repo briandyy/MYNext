@@ -483,3 +483,11 @@ button.boardRow:hover {
   color: var(--mn-text-muted);
   font-variant-numeric: tabular-nums;
 }
+.attribution {
+  color: var(--mn-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.attribution:hover {
+  color: var(--mn-text);
+}

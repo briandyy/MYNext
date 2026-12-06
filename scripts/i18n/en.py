@@ -214,6 +214,7 @@ EN = {
  'routeWarning.FREQUENCY_BASED_TIMES': 'Train times are based on typical frequency, not an exact timetable.',
  'routeWarning.HISTORICAL_TRAFFIC_ESTIMATE': 'Driving time uses typical traffic, not live traffic.',
  'weather.clear': 'Clear', 'weather.cloudy': 'Cloudy', 'weather.rain': 'Rain', 'weather.storm': 'Thunderstorm', 'weather.fog': 'Haze',
+ 'weather.attribution': "Weather data by Open-Meteo.com (CC BY 4.0)",
  'weather.unknown': 'Weather unknown', 'weather.rainChance': '{{p}}% chance of rain', 'weather.outsideHorizon': 'Forecast not available that far ahead.',
  # journey
  'journey.manualTitle': 'Add your own travel', 'journey.manualExplain': 'For trips no app knows about — a campus shuttle, a lift, a hotel van. Saved only on this device.',

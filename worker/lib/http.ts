@@ -69,7 +69,7 @@ export class Gate {
 
 /**
  * Per-isolate sliding-window limiter. Workers isolates are not global, so this protects an upstream from one
- * hot isolate rather than enforcing an account-wide quota (documented in docs/BACKEND_HANDOFF.md).
+ * hot isolate rather than enforcing an account-wide quota (documented in docs/BACKEND.md).
  */
 export class WindowLimiter {
   private hits: number[] = [];

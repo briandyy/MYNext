@@ -169,6 +169,7 @@ MS = {
  'routeWarning.FREQUENCY_BASED_TIMES': 'Masa kereta api berdasarkan kekerapan biasa, bukan jadual tepat.',
  'routeWarning.HISTORICAL_TRAFFIC_ESTIMATE': 'Masa memandu menggunakan trafik biasa, bukan trafik langsung.',
  'weather.clear': 'Cerah', 'weather.cloudy': 'Berawan', 'weather.rain': 'Hujan', 'weather.storm': 'Ribut petir', 'weather.fog': 'Jerebu', 'weather.unknown': 'Cuaca tidak diketahui',
+ 'weather.attribution': "Data cuaca oleh Open-Meteo.com (CC BY 4.0)",
  'weather.rainChance': '{{p}}% peluang hujan', 'weather.outsideHorizon': 'Ramalan tidak tersedia sejauh itu.',
  'journey.manualTitle': 'Tambah perjalanan sendiri', 'journey.manualExplain': 'Untuk perjalanan yang tiada dalam aplikasi — bas kampus, tumpang, van hotel. Disimpan pada peranti ini sahaja.',
  'journey.title': 'Nama', 'journey.titlePlaceholder': 'cth. Bas kampus ke Blok B', 'journey.linkTo': 'Bawa saya ke', 'journey.noLink': 'Tidak dikaitkan dengan acara',

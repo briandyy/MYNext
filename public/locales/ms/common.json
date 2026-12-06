@@ -568,6 +568,7 @@
     "rain": "Hujan",
     "storm": "Ribut petir",
     "fog": "Jerebu",
+    "attribution": "Data cuaca oleh Open-Meteo.com (CC BY 4.0)",
     "unknown": "Cuaca tidak diketahui",
     "rainChance": "{{p}}% peluang hujan",
     "outsideHorizon": "Ramalan tidak tersedia sejauh itu."

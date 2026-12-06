@@ -169,6 +169,7 @@ ID = {
  'routeWarning.FREQUENCY_BASED_TIMES': 'Waktu kereta berdasarkan frekuensi umum, bukan jadwal pasti.',
  'routeWarning.HISTORICAL_TRAFFIC_ESTIMATE': 'Waktu berkendara memakai lalu lintas umum, bukan lalu lintas langsung.',
  'weather.clear': 'Cerah', 'weather.cloudy': 'Berawan', 'weather.rain': 'Hujan', 'weather.storm': 'Badai petir', 'weather.fog': 'Berkabut', 'weather.unknown': 'Cuaca tidak diketahui',
+ 'weather.attribution': "Data cuaca dari Open-Meteo.com (CC BY 4.0)",
  'weather.rainChance': 'Peluang hujan {{p}}%', 'weather.outsideHorizon': 'Prakiraan belum tersedia untuk waktu sejauh itu.',
  'journey.manualTitle': 'Tambah perjalanan sendiri', 'journey.manualExplain': 'Untuk perjalanan yang tidak dikenal aplikasi — shuttle kampus, nebeng, van hotel. Hanya disimpan di perangkat ini.',
  'journey.title': 'Nama', 'journey.titlePlaceholder': 'mis. Shuttle kampus ke Gedung B', 'journey.linkTo': 'Antar saya ke', 'journey.noLink': 'Tidak terkait acara',

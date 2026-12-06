@@ -138,6 +138,14 @@ export function RouteDetail({
             <SourceBadge kind={weather.source === 'fixture' ? 'demo' : 'estimated'} />
           </p>
         )}
+        {weather?.status === 'ok' && weather.source !== 'fixture' && (
+          // Open-Meteo data is CC BY 4.0: attribution is required wherever it is shown
+          <p className={classes.fine}>
+            <a className={classes.attribution} href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+              {t('weather.attribution')}
+            </a>
+          </p>
+        )}
         {weather?.status === 'outsideHorizon' && <p className={classes.fine}>{t('weather.outsideHorizon')}</p>}
         {prediction && prediction.basis === 'historical' && (
           <div>

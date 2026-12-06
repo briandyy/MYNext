@@ -169,6 +169,7 @@ ZH = {
  'routeWarning.FREQUENCY_BASED_TIMES': '列车时间基于一般班次间隔，而非精确时刻表。',
  'routeWarning.HISTORICAL_TRAFFIC_ESTIMATE': '驾车时间基于一般路况，而非实时路况。',
  'weather.clear': '晴', 'weather.cloudy': '多云', 'weather.rain': '雨', 'weather.storm': '雷暴', 'weather.fog': '雾霾', 'weather.unknown': '天气未知',
+ 'weather.attribution': "天气数据来自 Open-Meteo.com（CC BY 4.0）",
  'weather.rainChance': '降雨概率 {{p}}%', 'weather.outsideHorizon': '暂无这么远的天气预报。',
  'journey.manualTitle': '添加自己的行程', 'journey.manualExplain': '适用于应用不知道的行程——校园班车、搭车、酒店接驳车。仅保存在此设备上。',
  'journey.title': '名称', 'journey.titlePlaceholder': '例如：校园班车到 B 栋', 'journey.linkTo': '前往', 'journey.noLink': '不关联日程',

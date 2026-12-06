@@ -3,10 +3,10 @@
 Read these before changing anything. The authoritative product spec is the local PRD (`MYNext-PRD-v5.3.md`, git-ignored). If it is missing, ask the owner for it rather than guessing.
 
 ## Session boundaries
-- **Session A (frontend on fixtures):** done. See `docs/IMPLEMENTATION_STATUS.md`.
-- **Session B (Worker provider gateway):** implemented and **deployed** on the owner's request (2026-12-06). See `docs/BACKEND_HANDOFF.md`. Further deploys or secret changes still need the owner's explicit go-ahead.
+- **Session A (frontend on fixtures):** done. See `docs/FRONTEND.md`.
+- **Session B (Worker provider gateway):** implemented and **deployed** on the owner's request (2026-12-06). See `docs/BACKEND.md`. Further deploys or secret changes still need the owner's explicit go-ahead.
 - Before implementing B or C:
-  1. Read `docs/FRONTEND_HANDOFF.md` and `docs/API_CONTRACT.md`.
+  1. Read `docs/FRONTEND.md` and `docs/API_CONTRACT.md`.
   2. Run the test commands.
   3. Confirm the contract against `shared/contracts/*.ts`.
 - Contracts are frozen at `v1`. A change must update the schemas, the fixtures, `docs/API_CONTRACT.md` and the tests in the same commit.
@@ -40,4 +40,4 @@ Read these before changing anything. The authoritative product spec is the local
 - **Low-memory hosts:** prefix the commands with `NODE_OPTIONS=--max-old-space-size=1500`. Playwright already uses 1 worker.
 
 ## Where things are
-See the architecture section of `docs/FRONTEND_HANDOFF.md`.
+See the architecture section of `docs/FRONTEND.md`.

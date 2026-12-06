@@ -568,6 +568,7 @@
     "rain": "Hujan",
     "storm": "Badai petir",
     "fog": "Berkabut",
+    "attribution": "Data cuaca dari Open-Meteo.com (CC BY 4.0)",
     "unknown": "Cuaca tidak diketahui",
     "rainChance": "Peluang hujan {{p}}%",
     "outsideHorizon": "Prakiraan belum tersedia untuk waktu sejauh itu."

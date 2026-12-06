@@ -45,7 +45,7 @@ type C = Context<{ Bindings: Env; Variables: Vars }>;
 
 const app = new Hono<{ Bindings: Env; Variables: Vars }>().basePath('/api/v1');
 
-// ---------- per-isolate guards (best effort; documented in BACKEND_HANDOFF.md) ----------
+// ---------- per-isolate guards (best effort; documented in BACKEND.md) ----------
 const ipLimiters = new Map<string, WindowLimiter>();
 const aiIpLimiters = new Map<string, WindowLimiter>();
 function limitFor(map: Map<string, WindowLimiter>, ip: string, max: number) {

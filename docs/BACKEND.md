@@ -1,4 +1,4 @@
-# Backend handoff: Session B (Worker provider gateway)
+# Backend: Cloudflare Worker API gateway
 
 Status on 2026-12-06: **deployed** to the `mynext` Worker (https://mynext.lagisantai.my.id) on the owner's request. Secrets `WANDB_API_KEY`, `MAPBOX_SERVER_TOKEN` and `OTP_GRAPHQL_URL` were uploaded with `wrangler secret put`. It was tested locally (`wrangler dev --local`) and then again in production; see "Production verification".
 Deploying and running `wrangler secret put` need the owner's explicit go-ahead.

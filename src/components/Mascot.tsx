@@ -4,7 +4,7 @@ import worriedAvatar from '@/assets/mascot/tapir-worried-avatar.webp';
 import helloAvatar from '@/assets/mascot/tapir-hello-avatar.webp';
 import classes from './Mascot.module.css';
 
-/** The original Malayan tapir artwork (see docs/ASSET_SOURCES.md). Never replaced by an icon or emoji. */
+/** The original Malayan tapir artwork (see docs/CREDITS.md). Never replaced by an icon or emoji. */
 export type MascotState = 'ready' | 'rest' | 'concern' | 'concernFull' | 'success';
 const SRC: Record<MascotState, { src: string; w: number; h: number; round: boolean }> = {
   ready: { src: helloAvatar, w: 192, h: 192, round: true },

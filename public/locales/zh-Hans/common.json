@@ -568,6 +568,7 @@
     "rain": "雨",
     "storm": "雷暴",
     "fog": "雾霾",
+    "attribution": "天气数据来自 Open-Meteo.com（CC BY 4.0）",
     "unknown": "天气未知",
     "rainChance": "降雨概率 {{p}}%",
     "outsideHorizon": "暂无这么远的天气预报。"

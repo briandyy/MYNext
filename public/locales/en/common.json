@@ -587,6 +587,7 @@
     "rain": "Rain",
     "storm": "Thunderstorm",
     "fog": "Haze",
+    "attribution": "Weather data by Open-Meteo.com (CC BY 4.0)",
     "unknown": "Weather unknown",
     "rainChance": "{{p}}% chance of rain",
     "outsideHorizon": "Forecast not available that far ahead."

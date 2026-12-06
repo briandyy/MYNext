@@ -1,9 +1,9 @@
-# Frontend handoff — Session A → Sessions B and C
+# Frontend
 
-Session A delivered the complete frontend on fixtures. Session B (the Worker provider gateway) was later implemented on the owner's request: see `docs/BACKEND_HANDOFF.md`.
+React + TypeScript single-page app. It runs in two modes: `fixture` (synthetic demo data, no keys) and `http` (the live Worker API under `/api/v1`; see [BACKEND.md](BACKEND.md)). It was originally built on fixtures ("Session A") and then connected to the live backend.
 
-**Before writing any code, the B or C agent must:**
-1. Read `AGENTS.md`, `docs/API_CONTRACT.md`, `docs/IMPLEMENTATION_STATUS.md` and the local PRD (`MYNext-PRD-v5.3.md`, which is git-ignored).
+**Before changing code, a contributor (human or agent) should:**
+1. Read `AGENTS.md`, `docs/API_CONTRACT.md` and the local PRD (`MYNext-PRD-v5.3.md`, which is git-ignored).
 2. Run the commands below and confirm they pass.
 3. Confirm contract agreement against `shared/contracts/*.ts`, not against this prose.
 
@@ -108,10 +108,9 @@ To redeploy, run `npm run deploy` (build, then `npx wrangler deploy`). Run `E2E_
 | Locale packs | Edit `scripts/i18n/{en,ms,id,zh}.py`, then run `python3 scripts/i18n/<x>.py`. The generator fails on missing or extra keys. |
 | Design tokens | `src/styles/tokens.css` (`--mn-*`), bridged into Mantine in `src/app/theme.ts` |
 
-## Known limitations carried forward
-See `IMPLEMENTATION_STATUS.md` for the full list. The main ones:
-- The assistant and extraction are fixtures.
-- The Mapbox path is untested.
+## Known limitations
+The main ones:
+- In fixture mode, the assistant and extraction are demo rules, labelled "Demo" in the UI. The live path is in BACKEND.md.
 - R31 (network schematic) is not implemented.
 - The journey tracker is ephemeral.
 - There is no "use as start or end" action on the station board.
@@ -122,6 +121,6 @@ See `IMPLEMENTATION_STATUS.md` for the full list. The main ones:
 ## Decisions taken in Session A
 - **UTC-coerced FullCalendar.** The calendar renders wall-clock strings, with conversion through `shared/domain/time.ts`. This means no FullCalendar timezone plugin is needed and AM/PM is consistent across locales.
 - **REPLAN is expanded on the client** by the deterministic scheduler, so the model never places blocks itself.
-- **Theme-level dropdown defaults.** Popovers use `zIndex: 3500` and `position: 'bottom-start'` because they open inside full-screen mobile sheets. See TEST_REPORT for the bug this fixed.
+- **Theme-level dropdown defaults.** Popovers use `zIndex: 3500` and `position: 'bottom-start'` because they open inside full-screen mobile sheets. See TESTING for the bug this fixed.
 - **Synchronous breakpoint hook.** `usePhone()` avoids Mantine's effect-based first render, which used to size sheets for desktop on phones.
 - **Shared persistence rule.** `persistablePlace()` drops coordinates of `temporary` provider places before saving. Event and Explore saves both use it.
